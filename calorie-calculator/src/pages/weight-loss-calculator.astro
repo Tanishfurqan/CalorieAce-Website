@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import MedicalNote from '../components/MedicalNote.astro';
+import Sources from '../components/Sources.astro';
+import { SOURCES } from '../data/sources';
 ---
  
 <Layout
@@ -312,7 +315,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              Since 1 kg of body fat is roughly 7,700 calories, a 500-calorie daily deficit takes about 15 to 16 days to lose 1 kg.
+              Since 1 kg of body fat is roughly 7,700 calories, a 500-calorie daily deficit takes about 15 to 16 days to lose 1 kg in theory. In practice it often takes a little longer, because your calorie needs fall as you lose weight.
             </p>
           </div>
         </div>
@@ -324,7 +327,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              Most guidelines recommend not going below 1,200 calories per day for women or 1,500 calories per day for men without medical supervision.
+              Clinical weight-loss guidelines typically prescribe about 1,200–1,500 calories a day for women and 1,500–1,800 for men, adjusted for body weight and activity. Going lower should only be done under medical supervision.
             </p>
           </div>
         </div>
@@ -336,7 +339,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              A common starting point is picking a target weight that puts you in a healthy BMI range (roughly 18.5–24.9), then subtracting that from your current weight. Enter a target weight in the Roadmap section above and we'll calculate the total and a safe timeline for you automatically.
+              A common starting point is picking a target weight that puts you in a healthy BMI range (the CDC's healthy range is 18.5 to under 25), then subtracting that from your current weight. BMI is only a screening measure, so it's worth discussing your goal with a doctor. Enter a target weight in the Roadmap section above and we'll calculate the total and a safe timeline for you automatically.
             </p>
           </div>
         </div>
@@ -360,7 +363,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              For most people, yes — 1 kg a week sits at the faster end of what's generally considered sustainable, and it's one of the speed options above. Losing much faster than that usually means an unsustainably low calorie intake, which can lead to muscle loss and rebound weight gain.
+              Treat it as an upper limit. 1 kg (about 2.2 lb) a week is at the top of the gradual pace of about 0.5–1 kg (1–2 lb) a week that the CDC links with keeping weight off. It's one of the speed options above. Losing much faster than that usually means an unsustainably low calorie intake, which can lead to muscle loss and rebound weight gain.
             </p>
           </div>
         </div>
@@ -378,6 +381,15 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </div>
     </section>
+
+      <MedicalNote />
+
+      <Sources items={[
+        { ...SOURCES.obesityGuideline, supports: "weight-loss diets of 1,200–1,500 calories a day for women and 1,500–1,800 for men" },
+        { ...SOURCES.rule3500, supports: "the 7,700 kcal/kg (3,500 kcal/lb) rule overestimates weight loss over time" },
+        { ...SOURCES.cdcBmi, supports: "a healthy adult BMI is 18.5 to less than 25, and BMI is a screening measure" },
+        { ...SOURCES.cdcLosingWeight, supports: "losing about 1–2 lb (0.5–1 kg) a week is linked with keeping weight off" },
+      ]} />
   </main>
 </Layout>
  
@@ -416,7 +428,7 @@ import Layout from '../layouts/Layout.astro';
       "name": "How long does it take to lose 1 kg?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Since 1 kg of body fat is roughly 7,700 calories, a 500-calorie daily deficit takes about 15 to 16 days to lose 1 kg."
+        "text": "Since 1 kg of body fat is roughly 7,700 calories, a 500-calorie daily deficit takes about 15 to 16 days to lose 1 kg in theory. In practice it often takes a little longer, because your calorie needs fall as you lose weight."
       }
     },
     {
@@ -424,7 +436,7 @@ import Layout from '../layouts/Layout.astro';
       "name": "What's the lowest calorie amount I should eat?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Most guidelines recommend not going below 1,200 calories per day for women or 1,500 calories per day for men without medical supervision."
+        "text": "Clinical weight-loss guidelines typically prescribe about 1,200–1,500 calories a day for women and 1,500–1,800 for men, adjusted for body weight and activity. Going lower should only be done under medical supervision."
       }
     },
     {
@@ -432,7 +444,7 @@ import Layout from '../layouts/Layout.astro';
       "name": "How do I know how much weight I actually need to lose?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pick a target weight that puts you in a healthy BMI range (roughly 18.5 to 24.9), then subtract that from your current weight."
+        "text": "Pick a target weight that puts you in a healthy BMI range (18.5 to under 25), then subtract that from your current weight."
       }
     },
     {
@@ -448,7 +460,7 @@ import Layout from '../layouts/Layout.astro';
       "name": "Is it safe to lose 1 kg a week?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For most people yes, though it is at the faster end of what is generally considered sustainable long-term."
+        "text": "Treat it as an upper limit: it is at the top of the 0.5 to 1 kg (1 to 2 lb) a week pace that the CDC links with keeping weight off."
       }
     },
     {

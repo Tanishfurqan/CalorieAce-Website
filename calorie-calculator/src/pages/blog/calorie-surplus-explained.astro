@@ -1,5 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import Sources from '../../components/Sources.astro';
+import { SOURCES } from '../../data/sources';
 ---
 
 <Layout
@@ -13,7 +16,7 @@ import Layout from '../../layouts/Layout.astro';
       Calorie Surplus Explained: How to Gain Weight <span class="text-forest">Healthily</span>
     </h1>
 
-    <p class="mt-2 font-body text-sm text-gray-soft">Published August 14, 2026</p>
+    <p class="mt-2 font-body text-sm text-gray-soft">Published August 14, 2026 · Updated December 17, 2026</p>
 
     <img
       src="/blog-surplus.webp"
@@ -41,7 +44,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">How Big Should Your Surplus Be?</h2>
         <p>
-          A moderate surplus of 250–500 calories per day is the widely recommended range, supporting a healthy gain of about 0.25–0.5 kg (0.5–1 lb) per week. This pace is manageable and sustainable for most people, while a smaller 250–300 calorie surplus suits those aiming for a slower, leaner gain with less fat.
+          A moderate surplus of 250–500 calories per day is a commonly suggested range, supporting a healthy gain of about 0.25–0.5 kg (0.5–1 lb) per week. This pace is manageable and sustainable for most people, while a smaller 250–300 calorie surplus suits those aiming for a slower, leaner gain with less fat.
         </p>
         <p class="mt-3">
           Beginners to resistance training can often tolerate — and benefit from — a slightly larger surplus, since their bodies are especially responsive to building new muscle early in a training program (sometimes called "newbie gains"). More experienced lifters typically get better results from a smaller, more conservative surplus, since their muscle-building potential per week is naturally lower.
@@ -51,7 +54,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Surplus Size vs. Weekly Gain Rate</h2>
         <p class="mb-3">
-          Using the common approximation that 1 kg of body weight represents roughly 7,700 calories, here's how surplus size roughly translates to weekly progress:
+          Using the common approximation that 1 kg of body weight represents roughly 7,700 calories (a rule of thumb that research shows becomes less accurate over longer periods), here's how surplus size roughly translates to weekly progress:
         </p>
         <div class="overflow-x-auto rounded-xl border border-forest-light">
           <table class="w-full text-left border-collapse">
@@ -129,7 +132,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Protein: The Other Half of the Equation</h2>
         <p>
-          Calories provide the energy for growth, but protein provides the raw material. Most evidence-based recommendations for muscle gain fall in the range of 1.6–2.2g of protein per kg of body weight per day, spread across several meals. Falling short on protein while in a surplus tends to shift more of the weight gained toward fat, even if total calories are on target. For the full math on turning your calorie target into protein, carb, and fat grams, see our <a href="/blog/how-to-calculate-macros/" class="text-forest underline hover:text-forest-dark">macros guide</a>.
+          Calories provide the energy for growth, but protein provides the raw material. A large meta-analysis of resistance-training studies found that extra protein stopped adding muscle at around 1.6 g per kg of body weight per day, and its authors suggest up to about 2.2 g/kg for people who want to maximise gains. Spreading it across several meals makes that easier to reach. Falling short on protein while in a surplus tends to shift more of the weight gained toward fat, even if total calories are on target. For the full math on turning your calorie target into protein, carb, and fat grams, see our <a href="/blog/how-to-calculate-macros/" class="text-forest underline hover:text-forest-dark">macros guide</a>.
         </p>
       </section>
 
@@ -173,6 +176,13 @@ import Layout from '../../layouts/Layout.astro';
         </div>
       </section>
 
+      <MedicalNote />
+
+      <Sources items={[
+        { ...SOURCES.proteinMeta, supports: "muscle gains from extra protein levelled off at about 1.6 g/kg/day; the authors suggest up to about 2.2 g/kg to maximise gains" },
+        { ...SOURCES.rule3500, supports: "the 7,700 kcal/kg (3,500 kcal/lb) rule becomes less accurate over longer periods" },
+      ]} />
+
       <div class="mt-8 p-6 bg-forest-light rounded-2xl text-center">
         <p class="font-body text-charcoal mb-3">Ready to calculate your personalized weight gain calories?</p>
         <a href="/weight-gain-calculator/" class="inline-block bg-forest text-cream font-body font-semibold px-6 py-3 rounded-full hover:bg-forest-dark transition-colors">
@@ -190,7 +200,7 @@ import Layout from '../../layouts/Layout.astro';
   "headline": "Calorie Surplus Explained: How to Gain Weight Healthily",
   "description": "Learn what a calorie surplus is, how big it should be for healthy weight gain, common myths, and why pairing it with strength training matters — backed by nutrition guidance.",
   "datePublished": "2026-08-14",
-  "dateModified": "2026-08-14",
+  "dateModified": "2026-12-17",
   "author": {
     "@type": "Organization",
     "name": "CalorieAce"

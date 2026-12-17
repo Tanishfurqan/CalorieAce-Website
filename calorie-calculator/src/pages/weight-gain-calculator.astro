@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import MedicalNote from '../components/MedicalNote.astro';
+import Sources from '../components/Sources.astro';
+import { SOURCES } from '../data/sources';
 ---
  
 <Layout
@@ -328,7 +331,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              A common starting point is picking a target weight that puts you in a healthy BMI range (roughly 18.5–24.9), then subtracting your current weight from that. Enter a target weight in the Roadmap section above and we'll calculate the total and a safe timeline for you automatically.
+              A common starting point is picking a target weight that puts you in a healthy BMI range (the CDC's healthy range is 18.5 to under 25), then subtracting your current weight from that. BMI is only a screening measure, so it's worth discussing your goal with a doctor. Enter a target weight in the Roadmap section above and we'll calculate the total and a safe timeline for you automatically.
             </p>
           </div>
         </div>
@@ -370,6 +373,12 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </div>
     </section>
+
+      <MedicalNote />
+
+      <Sources items={[
+        { ...SOURCES.cdcBmi, supports: "a healthy adult BMI is 18.5 to less than 25, and BMI is a screening measure" },
+      ]} />
   </main>
 </Layout>
  
@@ -424,7 +433,7 @@ import Layout from '../layouts/Layout.astro';
       "name": "How do I know how much weight I actually need to gain?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pick a target weight that puts you in a healthy BMI range (roughly 18.5 to 24.9), then subtract your current weight from that."
+        "text": "Pick a target weight that puts you in a healthy BMI range (18.5 to under 25), then subtract your current weight from that."
       }
     },
     {

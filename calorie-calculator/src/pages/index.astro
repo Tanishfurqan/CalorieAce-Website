@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import MedicalNote from '../components/MedicalNote.astro';
+import Sources from '../components/Sources.astro';
+import { SOURCES } from '../data/sources';
 ---
 
 <Layout
@@ -243,7 +246,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              A daily deficit of 300 to 500 calories below your maintenance level is a safe, sustainable target for most people, typically resulting in 0.5 to 1 kg of weight loss per week.
+              A daily deficit of about 500 calories below your maintenance level is a common, sustainable starting point and works out to roughly 0.5 kg (1 lb) of weight loss per week. The CDC notes that people who lose about 0.5–1 kg (1–2 lb) a week are more likely to keep the weight off.
             </p>
           </div>
         </div>
@@ -291,7 +294,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              For most active adults, yes. 1,200 calories can be appropriate for some small-framed, sedentary women under medical guidance, but it's generally too low for men or active individuals and can lead to fatigue and nutrient shortfalls.
+              It depends on your size and activity. Clinical weight-loss guidelines treat about 1,200 calories a day as the low end for women and about 1,500 for men, adjusted for body weight and activity. For men and active people, 1,200 is usually too low and can lead to fatigue and nutrient shortfalls. Going below these levels should only be done under medical supervision.
             </p>
           </div>
         </div>
@@ -315,7 +318,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              Formulas like Mifflin-St Jeor (used here) are typically accurate within about 10% for most people. They're a reliable starting point — track your actual weight trend over 2-3 weeks and adjust your calorie target up or down based on real results.
+              In a systematic review, Mifflin-St Jeor (used here) was the most likely of the common formulas to estimate resting metabolism within 10% of measured values, but it can be further off for some people. Treat the result as a starting point — track your actual weight trend over 2-3 weeks and adjust your calorie target up or down based on real results.
             </p>
           </div>
         </div>
@@ -327,7 +330,7 @@ import Layout from '../layouts/Layout.astro';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              A common range is 1.6 to 2.2 grams of protein per kg of body weight, especially if you're in a calorie deficit or trying to build muscle — this helps preserve lean mass and keeps you fuller for longer.
+              The Recommended Dietary Allowance for adults is 46 g a day for women and 56 g for men. If you do resistance training, research suggests around 1.6 grams of protein per kg of body weight a day, and up to about 2.2 g/kg, to maximise muscle gains.
             </p>
           </div>
         </div>
@@ -407,6 +410,16 @@ import Layout from '../layouts/Layout.astro';
     </section>
     <!-- END SECTION 5 -->
 
+      <MedicalNote />
+
+      <Sources items={[
+        { ...SOURCES.cdcLosingWeight, supports: "losing about 1–2 lb (0.5–1 kg) a week is linked with keeping weight off" },
+        { ...SOURCES.obesityGuideline, supports: "weight-loss diets of 1,200–1,500 calories a day for women and 1,500–1,800 for men" },
+        { ...SOURCES.rmrEquations, supports: "Mifflin-St Jeor was the most likely of the common equations to estimate resting metabolic rate within 10%" },
+        { ...SOURCES.dga, supports: "protein RDA of 46 g a day for adult women and 56 g for adult men" },
+        { ...SOURCES.proteinMeta, supports: "muscle gains from extra protein levelled off at about 1.6 g/kg/day; the authors suggest up to about 2.2 g/kg to maximise gains" },
+      ]} />
+
   </main>
 </Layout>
 
@@ -470,7 +483,7 @@ import Layout from '../layouts/Layout.astro';
       "name": "How many calories should I eat to lose weight?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A daily deficit of 300 to 500 calories below maintenance is a safe target for most people, typically resulting in 0.5 to 1 kg of weight loss per week."
+        "text": "A daily deficit of about 500 calories below maintenance is a common, sustainable starting point, working out to roughly 0.5 kg (1 lb) of weight loss per week. The CDC notes that people who lose about 0.5 to 1 kg (1 to 2 lb) a week are more likely to keep the weight off."
       }
     },
     {
@@ -502,7 +515,7 @@ import Layout from '../layouts/Layout.astro';
       "name": "Is 1,200 calories a day too low?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For most active adults, yes — it's generally too low except for some small-framed, sedentary women under medical guidance."
+        "text": "It depends. Clinical weight-loss guidelines treat about 1,200 calories a day as the low end for women and about 1,500 for men. For men and active people 1,200 is usually too low, and going lower should only be done under medical supervision."
       }
     },
     {
@@ -518,7 +531,7 @@ import Layout from '../layouts/Layout.astro';
       "name": "How accurate is a calorie calculator?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Formulas like Mifflin-St Jeor are typically accurate within about 10% for most people. Track your actual weight trend over 2-3 weeks and adjust your calorie target based on real results."
+        "text": "In a systematic review, Mifflin-St Jeor was the most likely of the common formulas to estimate resting metabolism within 10% of measured values, but it can be further off for some people. Track your actual weight trend over 2-3 weeks and adjust your calorie target based on real results."
       }
     },
     {
@@ -526,7 +539,7 @@ import Layout from '../layouts/Layout.astro';
       "name": "How much protein should I eat daily?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A common range is 1.6 to 2.2 grams of protein per kg of body weight, especially in a calorie deficit or when building muscle."
+        "text": "The Recommended Dietary Allowance for adults is 46 g a day for women and 56 g for men. With resistance training, research suggests around 1.6 g per kg of body weight a day, and up to about 2.2 g/kg, to maximise muscle gains."
       }
     },
     {

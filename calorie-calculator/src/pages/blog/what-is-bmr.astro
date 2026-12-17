@@ -1,5 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import Sources from '../../components/Sources.astro';
+import { SOURCES } from '../../data/sources';
 ---
 
 
@@ -13,7 +16,7 @@ import Layout from '../../layouts/Layout.astro';
       What is <span class="text-forest">BMR</span> and Why Does It Matter?
     </h1>
 
-    <p class="mt-2 font-body text-sm text-gray-soft">Published August 13, 2026</p>
+    <p class="mt-2 font-body text-sm text-gray-soft">Published August 13, 2026 · Updated December 17, 2026</p>
 
     <img
       src="/blog-bmr.webp"
@@ -49,7 +52,7 @@ import Layout from '../../layouts/Layout.astro';
         </p>
         <ul class="list-disc pl-6 space-y-1">
           <li><strong>Physical activity</strong> — deliberate exercise plus everyday movement (walking, fidgeting, standing)</li>
-          <li><strong>Thermic effect of food</strong> — the energy your body spends digesting what you eat, roughly 10% of intake</li>
+          <li><strong>Thermic effect of food</strong> — the energy your body spends digesting what you eat, roughly 10% of daily energy use (about 5–15%, depending on what you eat)</li>
         </ul>
       </section>
 
@@ -69,7 +72,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">How BMR Is Calculated</h2>
         <p>
-          The gold-standard way to measure BMR precisely is in a lab, using indirect calorimetry under strict resting conditions. Since that's not practical for everyday use, well-validated equations estimate it instead — the Mifflin-St Jeor equation is widely considered the most accurate for modern populations, and it's the formula our calculator uses.
+          The gold-standard way to measure BMR precisely is in a lab, using indirect calorimetry under strict resting conditions. Since that's not practical for everyday use, well-validated equations estimate it instead — the Mifflin-St Jeor equation is the formula our calculator uses. A systematic review of the common equations found it was the most likely to estimate resting metabolism within 10% of measured values, though older adults and some ethnic groups were underrepresented in the studies.
         </p>
         <p class="mt-3">
           The equation differs slightly by sex, since men and women tend to carry different amounts of lean mass on average:
@@ -108,7 +111,7 @@ import Layout from '../../layouts/Layout.astro';
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: You can permanently damage or "slow down" your metabolism through dieting</h3>
-            <p class="mt-1">Extended severe restriction can modestly lower BMR temporarily, an effect called adaptive thermogenesis, but true long-term metabolic damage from dieting is rare and typically reverses once eating returns to normal.</p>
+            <p class="mt-1">Losing weight does lower BMR, partly because there's less of you to maintain and partly through an extra slowdown called adaptive thermogenesis. For most people that extra slowdown is modest, but an NIH study of people who lost very large amounts of weight found it can persist for years. That's a reason to avoid extreme restriction, not a reason to think a moderate deficit won't work.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: Certain foods or supplements can significantly boost your BMR</h3>
@@ -152,11 +155,11 @@ import Layout from '../../layouts/Layout.astro';
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Why does BMR decrease with age?</h3>
-            <p class="mt-1">Mostly due to a gradual, natural loss of muscle mass over the years (sarcopenia), which lowers the resting energy cost of maintaining your body. Staying active and strength training can significantly slow this decline.</p>
+            <p class="mt-1">Much of it comes from gradually losing muscle (sarcopenia) and moving less. A large study of measured energy expenditure found that, once body size and muscle mass are accounted for, metabolism stays stable from about age 20 to 60 and then declines. Staying active and strength training help you keep muscle as you age.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">How accurate are online BMR calculators?</h3>
-            <p class="mt-1">Formulas like Mifflin-St Jeor are typically accurate within about 10% for most people, which is good enough for practical use. Only lab-based indirect calorimetry gives a truly precise measurement, and it's rarely necessary for everyday goals.</p>
+            <p class="mt-1">In a systematic review, Mifflin-St Jeor was more likely than other common equations to come within 10% of measured BMR, but it can be further off for some people. That's good enough as a starting point, as long as you adjust based on your real results. Only lab-based indirect calorimetry gives a truly precise measurement, and it's rarely necessary for everyday goals.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Does BMR differ a lot between individuals of the same weight?</h3>
@@ -164,10 +167,20 @@ import Layout from '../../layouts/Layout.astro';
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Should I eat below my BMR to lose weight faster?</h3>
-            <p class="mt-1">No — eating below BMR for extended periods risks nutrient deficiencies, excessive muscle loss, and hormonal disruption. A safe deficit comes from eating below your full TDEE, not below your BMR, which represents the bare minimum your body needs at complete rest.</p>
+            <p class="mt-1">It shouldn't be a goal in itself. A deficit is measured from your full TDEE, not your BMR, and for most people a moderate deficit stays above BMR. BMR isn't a hard floor, though: clinical guidelines typically prescribe about 1,200–1,500 calories a day for women and 1,500–1,800 for men, which for smaller people can be below BMR. Going lower than those levels should only be done under medical supervision.</p>
           </div>
         </div>
       </section>
+
+      <MedicalNote />
+
+      <Sources items={[
+        { ...SOURCES.rmrEquations, supports: "Mifflin-St Jeor was the most likely of the common equations to estimate resting metabolic rate within 10%; older adults and ethnic minorities were underrepresented" },
+        { ...SOURCES.metabolicAdaptation, supports: "adaptive thermogenesis persisted six years after very large weight loss" },
+        { ...SOURCES.lifeCourse, supports: "size-adjusted energy expenditure is stable from about 20 to 60 and declines after 60" },
+        { ...SOURCES.thermicEffect, supports: "digesting food uses about 5–15% of daily energy expenditure" },
+        { ...SOURCES.obesityGuideline, supports: "weight-loss diets of 1,200–1,500 calories a day for women and 1,500–1,800 for men" },
+      ]} />
 
       <div class="mt-8 p-6 bg-forest-light rounded-2xl text-center">
         <p class="font-body text-charcoal mb-3">Ready to calculate your BMR and daily calorie needs?</p>
@@ -186,7 +199,7 @@ import Layout from '../../layouts/Layout.astro';
   "headline": "What is BMR and Why Does It Matter?",
   "description": "Learn what Basal Metabolic Rate (BMR) is, why it makes up most of your daily calorie burn, common myths, and how it's calculated using the Mifflin-St Jeor equation.",
   "datePublished": "2026-08-13",
-  "dateModified": "2026-08-13",
+  "dateModified": "2026-12-17",
   "author": {
     "@type": "Organization",
     "name": "CalorieAce"

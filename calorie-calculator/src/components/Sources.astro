@@ -1,0 +1,28 @@
+---
+// Numbered list of the sources that back the health claims on a page.
+interface Source {
+  title: string;
+  publisher: string;
+  url: string;
+  supports: string;
+}
+
+interface Props {
+  items: Source[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="mt-10">
+  <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Sources</h2>
+  <ol class="list-decimal pl-5 space-y-3 font-body text-sm text-charcoal/80">
+    {items.map((s) => (
+      <li>
+        <a href={s.url} class="text-forest underline hover:text-forest-dark" target="_blank" rel="noopener">{s.title}</a>
+        <span> — {s.publisher}.</span>
+        <span class="block text-charcoal/60">Supports: {s.supports}</span>
+      </li>
+    ))}
+  </ol>
+</section>

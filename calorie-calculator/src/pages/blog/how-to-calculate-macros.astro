@@ -1,5 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import MedicalNote from '../../components/MedicalNote.astro';
+import Sources from '../../components/Sources.astro';
+import { SOURCES } from '../../data/sources';
 ---
 
 <Layout
@@ -12,7 +15,7 @@ import Layout from '../../layouts/Layout.astro';
       How to Calculate Your <span class="text-forest">Macros</span> (Protein, Carbs, Fat)
     </h1>
 
-    <p class="mt-2 font-body text-sm text-gray-soft">Published August 13, 2026</p>
+    <p class="mt-2 font-body text-sm text-gray-soft">Published August 13, 2026 · Updated December 17, 2026</p>
 
     <img
       src="/blog-macros.webp"
@@ -30,7 +33,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">What Macros Actually Are</h2>
         <p>
-          "Macros" is short for macronutrients — the three types of nutrients that provide your body with energy: protein, carbohydrates, and fat. Every calorie you eat comes from one of these three (alcohol is technically a fourth, but it's not part of standard macro tracking).
+          "Macros" is short for macronutrients — the three types of nutrients that provide your body with energy: protein, carbohydrates, and fat. Every calorie you eat comes from one of these three (alcohol is a fourth source, at about 7 calories per gram, but it's not part of standard macro tracking).
         </p>
         <p class="mt-3">
           Each macronutrient does more than just supply energy. Protein builds and repairs tissue (including muscle), carbohydrates are the body's preferred fuel source for the brain and high-intensity exercise, and fat supports hormone production and the absorption of certain vitamins. That's part of why extremely restricting any one of them, even while hitting your calorie target, can cause problems over time.
@@ -40,7 +43,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">The 4-4-9 Method</h2>
         <p>
-          Each macronutrient converts to energy at a fixed rate: protein provides 4 calories per gram, carbohydrates provide 4 calories per gram, and fat provides 9 calories per gram. This is called the 4-4-9 method, and it's the standard nutrition professionals use to convert between calories and grams. Fat's higher rate is why fatty foods tend to be more calorie-dense than an equivalent weight of protein or carbs — a gram of fat carries more than double the energy of a gram of either other macro.
+          Each macronutrient converts to energy at a fixed rate: protein provides 4 calories per gram, carbohydrates provide 4 calories per gram, and fat provides 9 calories per gram. These are the Atwater general factors, often called the 4-4-9 method, and they're the standard nutrition professionals use to convert between calories and grams. Fat's higher rate is why fatty foods tend to be more calorie-dense than an equivalent weight of protein or carbs — a gram of fat carries more than double the energy of a gram of either other macro.
         </p>
       </section>
 
@@ -119,7 +122,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">What's a Reasonable Split?</h2>
         <p>
-          There's no single universal ratio — the Institute of Medicine's general guidelines suggest 10–35% of calories from protein, 45–65% from carbohydrates, and 20–35% from fat, giving plenty of room depending on your goals and preferences. A balanced 30/40/30 split (protein/carbs/fat) is a solid, general-purpose starting point that works well for most people without being extreme in any direction.
+          There's no single universal ratio. The Acceptable Macronutrient Distribution Ranges set by the National Academies (formerly the Institute of Medicine), which the Dietary Guidelines for Americans use, are 10–35% of calories from protein, 45–65% from carbohydrates, and 20–35% from fat for adults. A 30/40/30 split (protein/carbs/fat) is a popular higher-protein starting point and the one our calculator uses, but its 40% carbs sits just below the 45–65% range. If you'd rather stay inside all three ranges, a split such as 25/45/30 or 20/50/30 does that.
         </p>
       </section>
 
@@ -129,7 +132,7 @@ import Layout from '../../layouts/Layout.astro';
           While 30/40/30 works as a default, some goals benefit from tilting the ratio:
         </p>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong>Weight loss:</strong> a higher protein share (35–40%) helps preserve muscle mass in a deficit and tends to improve satiety, making the deficit easier to stick to.</li>
+          <li><strong>Weight loss:</strong> a higher protein share (around 30–35%, the top of the general range) helps preserve muscle mass in a deficit and tends to improve satiety, making the deficit easier to stick to.</li>
           <li><strong>Muscle gain:</strong> protein around 25–30% alongside adequate carbs supports both muscle repair and training performance, since carbohydrates fuel higher-intensity workouts.</li>
           <li><strong>Endurance training:</strong> a higher carbohydrate share (50%+) supports the sustained energy demands of longer training sessions.</li>
         </ul>
@@ -141,7 +144,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Why It's Worth Paying Attention To</h2>
         <p>
-          Hitting your calorie target alone doesn't guarantee good results — two people eating the same 2,000 calories with very different macro splits will feel and perform differently. Protein in particular plays a key role in preserving muscle during weight loss and supporting recovery during weight gain, which is why it's often prioritized regardless of your overall goal. A common practical approach is to set protein first (since it has the narrowest useful range), then split the remaining calories between carbs and fat based on personal preference and activity level.
+          Hitting your calorie target alone doesn't guarantee good results — two people eating the same 2,000 calories with very different macro splits will feel and perform differently. Protein in particular plays a key role in preserving muscle during weight loss and supporting recovery during weight gain, which is why it's often prioritized regardless of your overall goal. A common practical approach is to set protein first (since it matters most for keeping and building muscle), then split the remaining calories between carbs and fat based on personal preference and activity level.
         </p>
       </section>
 
@@ -155,7 +158,7 @@ import Layout from '../../layouts/Layout.astro';
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: You need to eat protein immediately after a workout</h3>
-            <p class="mt-1">The so-called "anabolic window" is far wider than once believed — total daily protein intake matters much more than precise post-workout timing for most people. Eating protein within a few hours of training is fine, but there's no need to rush.</p>
+            <p class="mt-1">The so-called "anabolic window" is far wider than once believed: a meta-analysis of training studies found that total daily protein intake, not timing around workouts, best predicted muscle growth. Eating protein within a few hours of training is fine, but there's no need to rush.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: Low-fat is always healthier</h3>
@@ -194,7 +197,7 @@ import Layout from '../../layouts/Layout.astro';
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Which macro is most important to prioritize?</h3>
-            <p class="mt-1">Protein is generally considered the most important to hit consistently, since it directly affects muscle preservation and growth, and has a narrower optimal range than carbs or fat.</p>
+            <p class="mt-1">Protein is generally considered the most important to hit consistently, since it directly affects muscle preservation and growth.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Can I lose weight without tracking macros at all?</h3>
@@ -210,6 +213,14 @@ import Layout from '../../layouts/Layout.astro';
           </div>
         </div>
       </section>
+
+      <MedicalNote />
+
+      <Sources items={[
+        { ...SOURCES.faoEnergy, supports: "protein and carbohydrate provide 4 kcal/g, fat 9 kcal/g and alcohol 7 kcal/g (Atwater general factors)" },
+        { ...SOURCES.dga, supports: "adult Acceptable Macronutrient Distribution Ranges: protein 10–35%, carbohydrate 45–65%, fat 20–35% of calories" },
+        { ...SOURCES.proteinTiming, supports: "total daily protein, not timing around workouts, was the strongest predictor of muscle growth" },
+      ]} />
 
       <div class="mt-8 p-6 bg-forest-light rounded-2xl text-center">
         <p class="font-body text-charcoal mb-3">Ready to calculate your calories and macros?</p>
@@ -228,7 +239,7 @@ import Layout from '../../layouts/Layout.astro';
   "headline": "How to Calculate Your Macros (Protein, Carbs, Fat)",
   "description": "Learn how to calculate your macros using the 4-4-9 method, what a reasonable protein/carb/fat split looks like, and why macros matter beyond just hitting a calorie target.",
   "datePublished": "2026-08-13",
-  "dateModified": "2026-08-16",
+  "dateModified": "2026-12-17",
   "author": {
     "@type": "Organization",
     "name": "CalorieAce"
