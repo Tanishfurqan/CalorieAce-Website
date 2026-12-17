@@ -137,6 +137,11 @@ export const SOURCES = {
     publisher: 'MedlinePlus, U.S. National Library of Medicine (NIH)',
     url: 'https://medlineplus.gov/ency/article/002469.htm',
   },
+  fdc: {
+    title: 'FoodData Central (SR Legacy, April 2018, and FNDDS 2021–2023 datasets)',
+    publisher: 'U.S. Department of Agriculture, Agricultural Research Service. Public domain (CC0 1.0)',
+    url: 'https://fdc.nal.usda.gov/',
+  },
   niddkKidney: {
     title: 'Healthy Eating for Adults with Chronic Kidney Disease',
     publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)',

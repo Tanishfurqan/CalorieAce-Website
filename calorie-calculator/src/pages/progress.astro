@@ -130,8 +130,14 @@ import Layout from '../layouts/Layout.astro';
         <h4 class="mt-5 font-heading font-semibold text-charcoal">Milestones</h4>
         <ul id="rd-milestones" class="mt-2 font-body text-sm text-charcoal/80 space-y-1"></ul>
 
-        <h4 class="mt-5 font-heading font-semibold text-charcoal">Sample Meal Plan</h4>
-        <div id="rd-mealplan" class="mt-2 font-body text-sm text-charcoal/80 space-y-3"></div>
+        <h4 class="mt-5 font-heading font-semibold text-charcoal">Your meal plan for one day</h4>
+        <p id="rd-meal-note" class="mt-2 font-body text-xs text-charcoal/70 hidden"></p>
+        <div id="rd-mealplan" class="mt-2 font-body text-sm text-charcoal/80"></div>
+        <details id="rd-meal-change" class="mt-4 font-body text-sm">
+          <summary class="touch-manipulation cursor-pointer min-h-[44px] flex items-center font-semibold text-forest">Change meal choices</summary>
+          <div id="rd-meal-choices"></div>
+          <button type="button" id="rd-meal-update" class="touch-manipulation mt-4 w-full min-h-[44px] bg-forest text-cream font-body font-semibold py-3 rounded-lg hover:bg-forest-dark transition-colors">Update my meal plan</button>
+        </details>
       </div>
 
       <!-- Backup & Restore -->
@@ -177,6 +183,8 @@ import Layout from '../layouts/Layout.astro';
 <!-- SCRIPT: PROGRESS PAGE LOGIC (reads the shared weightGoalPlanner localStorage key) -->
 <script>
   import { calorieFloor, sexWord, bmi, fmt, MIN_AGE, MIN_HEALTHY_BMI, MESSAGES } from '../lib/safety';
+  import { mountChoices, startingPrefs, makeRequest, planFor, showMealPlan, newSeed } from '../lib/mealplan-ui';
+  import { buildPlan, proteinRange as proteinRangeFor } from '../lib/mealplan';
 
   const STORAGE_KEY = 'weightGoalPlanner';
   const planSafetyNotice = document.getElementById('plan-safety-notice') as HTMLParagraphElement;
@@ -209,6 +217,10 @@ import Layout from '../layouts/Layout.astro';
   const rdProtein = document.getElementById('rd-protein') as HTMLParagraphElement;
   const rdMilestones = document.getElementById('rd-milestones') as HTMLUListElement;
   const rdMealplan = document.getElementById('rd-mealplan') as HTMLDivElement;
+  const rdMealNote = document.getElementById('rd-meal-note') as HTMLParagraphElement;
+  const rdMealChange = document.getElementById('rd-meal-change') as HTMLDetailsElement;
+  const rdMealChoices = document.getElementById('rd-meal-choices') as HTMLDivElement;
+  const rdMealUpdate = document.getElementById('rd-meal-update') as HTMLButtonElement;
 
   viewRoadmapBtn.addEventListener('click', () => {
     const isHidden = roadmapDetails.classList.contains('hidden');
@@ -366,7 +378,7 @@ import Layout from '../layouts/Layout.astro';
       planSafetyNotice.textContent = `This saved plan was made with an older version of CalorieAce that didn't record your height, so we can't check it against our current safety guidelines. Please recalculate on the ${isGain ? 'weight gain' : 'weight loss'} calculator to get an up-to-date calorie target and meal plan.`;
       planSafetyNotice.classList.remove('hidden');
     } else if (belowFloor) {
-      planSafetyNotice.textContent = `This saved plan was made with an older version of CalorieAce and set a daily target of ${fmt(Number(data.target.dailyCalories))} calories, below the ${fmt(floor)}-calorie minimum that weight-loss guidelines use for ${sexWord(profile.gender)}. We now show ${fmt(floor)} calories instead. Please re-create your roadmap on the weight loss calculator for an updated timeline and meal plan.`;
+      planSafetyNotice.textContent = `This saved plan was made with an older version of CalorieAce and set a daily target of ${fmt(Number(data.target.dailyCalories))} calories, below the ${fmt(floor)}-calorie minimum that weight-loss guidelines use for ${sexWord(profile.gender)}. We now show ${fmt(floor)} calories instead, with a new meal plan built for that amount. Please re-create your roadmap on the weight loss calculator for an updated timeline.`;
       planSafetyNotice.classList.remove('hidden');
     }
 
@@ -409,7 +421,10 @@ import Layout from '../layouts/Layout.astro';
     rdTotal.textContent = `${totalChangeKg} kg`;
     rdTimeframe.textContent = needsRecalc ? 'Re-create your roadmap' : `~${data.target.weeks} weeks`;
     rdCalories.textContent = noHeight ? 'Please recalculate' : `${belowFloor ? floor : data.target.dailyCalories} cal`;
-    rdProtein.textContent = noHeight ? 'Please recalculate' : `${data.target.dailyProtein} g`;
+    const planCalories = belowFloor ? floor : Number(data.target.dailyCalories);
+    const mealReqBase = { kcal: planCalories, minKcal: isGain ? 0 : floor, weightKg: Number(startWeight) };
+    const protein = proteinRangeFor(mealReqBase.weightKg, planCalories);
+    rdProtein.textContent = noHeight ? 'Please recalculate' : `${protein.min}–${protein.max} g`;
 
     rdMilestones.innerHTML = '';
     let prevMilestone = startWeight;
@@ -421,19 +436,41 @@ import Layout from '../layouts/Layout.astro';
     });
 
     rdMealplan.innerHTML = '';
-    if (needsRecalc) {
-      rdMealplan.textContent = noHeight
-        ? 'This meal plan is hidden until you recalculate your roadmap.'
-        : 'This meal plan was built for a target below the minimum, so it is hidden. Re-create your roadmap to get a new one.';
+    rdMealNote.classList.add('hidden');
+    rdMealChange.classList.toggle('hidden', noHeight);
+    if (noHeight) {
+      rdMealplan.textContent = 'This meal plan is hidden until you recalculate your roadmap.';
+    } else {
+      // Plans saved by older versions (no data.meal) get a new plan built from their old choices.
+      const start = startingPrefs(data.meal?.prefs, data.target);
+      const choices = mountChoices(rdMealChoices, start.prefs, { name: 'pp-meal', suggested: start.suggested });
+      const seed = data.meal?.seed ?? newSeed();
+      const req = makeRequest(start.prefs, mealReqBase.kcal, mealReqBase.minKcal, mealReqBase.weightKg, seed);
+      const plan = planFor(req, data.meal?.plan);
+      if (!data.meal || data.meal.plan !== plan) {
+        if (!data.meal) {
+          rdMealNote.textContent = 'Our meal plans have been updated. We built a new one-day plan from your earlier choices; you can change them below. Your weights and milestones are unchanged.';
+          rdMealNote.classList.remove('hidden');
+        }
+        data.meal = { prefs: start.prefs, seed, plan };
+        delete data.mealPlan;
+        savePlanner(data);
+      }
+      const units = data.units === 'imperial' ? 'imperial' : 'metric';
+      const save = (p: any) => { const saved = loadPlanner(); if (saved) { saved.meal = { ...saved.meal, plan: p }; savePlanner(saved); } };
+      showMealPlan(rdMealplan, { plan, req, units, onChange: save });
+      rdMealUpdate.onclick = () => {
+        const prefs = choices.get();
+        const newSeedValue = newSeed();
+        const newReq = makeRequest(prefs, mealReqBase.kcal, mealReqBase.minKcal, mealReqBase.weightKg, newSeedValue);
+        const newPlan = buildPlan(newReq);
+        const saved = loadPlanner();
+        if (saved) { saved.meal = { prefs, seed: newSeedValue, plan: newPlan }; saved.target = { ...saved.target, diet: prefs.diet, meals: prefs.meals }; delete saved.mealPlan; savePlanner(saved); }
+        showMealPlan(rdMealplan, { plan: newPlan, req: newReq, units, onChange: save });
+        rdMealplan.querySelector('p')?.setAttribute('tabindex', '-1');
+        (rdMealplan.querySelector('p') as HTMLElement | null)?.focus({ preventScroll: true });
+      };
     }
-    (needsRecalc ? [] : data.mealPlan)?.forEach((meal: any[], i: number) => {
-      const div = document.createElement('div');
-      const totalCal = meal.reduce((s: number, m: any) => s + m.calories, 0);
-      const totalProtein = meal.reduce((s: number, m: any) => s + m.protein, 0);
-      div.innerHTML = `<p class="font-semibold text-charcoal">Meal ${i + 1} (~${totalCal} cal, ${totalProtein}g protein)</p>
-        <ul class="list-disc list-inside text-charcoal/70">${meal.map((f: any) => `<li>${f.name}</li>`).join('')}</ul>`;
-      rdMealplan.appendChild(div);
-    });
 
     // Reset toggle state to collapsed on every render (e.g. after logging a new weight)
     roadmapDetails.classList.add('hidden');
