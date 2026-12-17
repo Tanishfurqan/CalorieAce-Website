@@ -26,9 +26,12 @@ const { title, description, image = '/og-default.jpg', noindex = false } = Astro
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" />
+</noscript>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -131,10 +134,18 @@ const { title, description, image = '/og-default.jpg', noindex = false } = Astro
         </div>
 
         <div class="mt-10 pt-6 border-t border-forest/10 text-center">
-          <p class="font-body text-sm text-charcoal/50">
-            &copy; 2026 CalorieAce. All rights reserved.
-          </p>
-        </div>
+  <p class="font-body text-sm text-charcoal/50">
+    &copy; 2026 CalorieAce. All rights reserved.
+  </p>
+    <div class="mt-3 flex justify-center items-center gap-4 flex-wrap">
+    <a href="https://launchbuff.com/products/calorieace-gexbyd" target="_blank" rel="noopener noreferrer" title="Featured on LaunchBuff">
+      <img src="https://launchbuff.com/badge-featured-dark.svg" alt="Featured on LaunchBuff" width="180" height="56" />
+    </a>
+    <a href="https://buildlist.io" target="_blank" rel="noopener">
+      <img src="https://buildlist.io/badge.svg" alt="Featured on Buildlist" style="height:40px;width:auto;" />
+    </a>
+  </div>
+</div>
       </div>
     </footer>
   <script>

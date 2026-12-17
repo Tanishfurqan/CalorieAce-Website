@@ -71,20 +71,20 @@ import Layout from '../layouts/Layout.astro';
 
         <!-- Height -->
         <div>
-          <label class="block text-xs font-semibold tracking-wide text-gray-soft uppercase" id="height-label">Height</label>
+          <label class="block text-xs font-semibold tracking-wide text-gray-soft uppercase" id="height-label" for="height">Height</label>
 
           <div id="height-cm-input" class="mt-1.5 relative">
             <input type="number" id="height" value="170" min="1" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-12" />
             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-soft">cm</span>
           </div>
 
-          <div id="height-ftin-input" class="mt-1.5 hidden grid grid-cols-2 gap-2">
+                    <div id="height-ftin-input" class="mt-1.5 hidden grid grid-cols-2 gap-2">
             <div class="relative">
-              <input type="number" id="height-feet" min="0" value="5" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-10" />
+              <input type="number" id="height-feet" aria-label="Height in feet" min="0" value="5" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-10" />
               <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-soft">ft</span>
             </div>
             <div class="relative">
-              <input type="number" id="height-inches" min="0" max="11" value="7" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-10" />
+              <input type="number" id="height-inches" aria-label="Height in inches" min="0" max="11" value="7" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-10" />
               <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-soft">in</span>
             </div>
           </div>
@@ -107,7 +107,17 @@ import Layout from '../layouts/Layout.astro';
         </button>
       </form>
 
+            <div id="result-placeholder" class="mt-8 text-center py-6">
+        <div class="w-16 h-16 mx-auto rounded-full bg-forest-light flex items-center justify-center">
+          <span class="text-2xl">🍽️</span>
+        </div>
+        <p class="mt-3 font-body text-sm text-gray-soft">
+          Enter your details above to see your daily calorie plan
+        </p>
+      </div>
+
       <div id="result" class="mt-8 hidden">
+
         <div class="flex flex-col items-center">
           <div class="relative w-40 h-40">
             <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
@@ -143,9 +153,27 @@ import Layout from '../layouts/Layout.astro';
             <p class="text-xs font-semibold text-gray-soft uppercase">Fat</p>
             <p id="fat-value" class="mt-1 font-heading text-lg font-bold text-charcoal">0 g</p>
           </div>
-          <div class="bg-forest-light rounded-xl p-3 text-center">
+                    <div class="bg-forest-light rounded-xl p-3 text-center">
             <p class="text-xs font-semibold text-gray-soft uppercase">BMI</p>
             <p id="bmi-value" class="mt-1 font-heading text-lg font-bold text-charcoal">0</p>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <div class="flex h-2.5 w-full rounded-full overflow-hidden">
+            <div class="bg-sky-400" style="width: 14%"></div>
+            <div class="bg-forest" style="width: 26%"></div>
+            <div class="bg-amber-400" style="width: 20%"></div>
+            <div class="bg-red-400" style="width: 40%"></div>
+          </div>
+          <div class="relative h-3">
+            <div id="bmi-gauge-marker" class="absolute -top-1 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[8px] border-b-charcoal transition-all duration-700" style="left: 0%"></div>
+          </div>
+          <div class="mt-1 flex justify-between font-body text-[10px] text-gray-soft uppercase tracking-wide">
+            <span>Underweight</span>
+            <span>Normal</span>
+            <span>Overweight</span>
+            <span>Obese</span>
           </div>
         </div>
       </div>
@@ -371,6 +399,23 @@ import Layout from '../layouts/Layout.astro';
 
   </main>
 </Layout>
+
+<!-- SECTION 5A: WebSite & Organization structured data (JSON-LD) - helps Google recognize the brand name -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "CalorieAce",
+  "url": "https://calorieace.com/"
+})}>
+</script>
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "CalorieAce",
+  "url": "https://calorieace.com/",
+  "logo": "https://calorieace.com/logoo.webp"
+})}>
+</script>
 
 <!-- SECTION 5B: WebApplication structured data (JSON-LD) - tells Google this is a functional tool -->
 <script type="application/ld+json" set:html={JSON.stringify({
@@ -642,8 +687,9 @@ import Layout from '../layouts/Layout.astro';
     const bmi = weightKg / (heightM * heightM);
     const bmiCategory = getBmiCategory(bmi);
 
-    resultValue.textContent = totalCalories.toString();
+        resultValue.textContent = totalCalories.toString();
     resultBox.classList.remove('hidden');
+    document.getElementById('result-placeholder')?.classList.add('hidden');
 
     setTimeout(() => {
       resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -652,6 +698,11 @@ import Layout from '../layouts/Layout.astro';
     (document.getElementById('carbs-value') as HTMLSpanElement).textContent = carbsG + ' g';
     (document.getElementById('fat-value') as HTMLSpanElement).textContent = fatG + ' g';
     (document.getElementById('bmi-value') as HTMLSpanElement).textContent = bmi.toFixed(1) + ' · ' + bmiCategory;
+
+        const bmiMarker = document.getElementById('bmi-gauge-marker') as HTMLDivElement;
+    const clampedBmi = Math.max(15, Math.min(40, bmi));
+    const bmiPosition = ((clampedBmi - 15) / 25) * 100;
+    bmiMarker.style.left = `calc(${bmiPosition}% - 6px)`;
 
     const gaugeCircle = document.getElementById('gauge-circle') as unknown as SVGCircleElement;
     const circumference = 264;
