@@ -142,6 +142,11 @@ export const SOURCES = {
     publisher: 'U.S. Department of Agriculture, Agricultural Research Service. Public domain (CC0 1.0)',
     url: 'https://fdc.nal.usda.gov/',
   },
+  cofid: {
+    title: "McCance and Widdowson's Composition of Foods Integrated Dataset 2021 (CoFID), food 12-495, Cheese, Paneer",
+    publisher: 'Public Health England. Crown copyright; contains public sector information licensed under the Open Government Licence v3.0',
+    url: 'https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid',
+  },
   niddkKidney: {
     title: 'Healthy Eating for Adults with Chronic Kidney Disease',
     publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)',

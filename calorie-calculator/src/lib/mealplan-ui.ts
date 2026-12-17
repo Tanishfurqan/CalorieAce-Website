@@ -2,12 +2,14 @@
 // Everything is saved only in this browser's localStorage by the calling page.
 import {
   DIETS, STYLES, ALLERGENS, SLOT_LABEL, MEAL_BY_ID, mealNutrition, ingredientLine, buildPlan, swapMeal,
-  proteinRange, suggestStyle, savedPlanStillValid,
+  proteinRange, suggestStyle, savedPlanStillValid, mealDisplay, sourcesUsed, JAIN_PRACTICE_NOTE,
   type Prefs, type PlanRequest, type MealPlan, type Units, type Diet, type Style, type Allergen,
 } from './mealplan';
 import { fmt } from './safety';
 
 export const FDC_URL = 'https://fdc.nal.usda.gov/';
+export const COFID_URL = 'https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid';
+export const OGL_URL = 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/';
 export const ALLERGY_NOTE = 'Always check labels and ask about ingredients if you have a food allergy.';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -113,22 +115,25 @@ export function showMealPlan(root: HTMLElement, opts: { plan: MealPlan | null; r
       <p class="mt-1 text-xs text-charcoal/60">${esc(describeChoices(req))}</p>
       <ol class="mt-3 space-y-3" aria-label="Meals for one day">${plan.meals.map((pm, i) => {
         const meal = MEAL_BY_ID[pm.id];
+        const shown = mealDisplay(meal, req);
         const n = mealNutrition(meal, pm.amounts);
         const items = (meal.items as [string, number][]).map(([k], j) => `<li>${esc(ingredientLine(k, pm.amounts[j], opts.units))}</li>`).join('');
         return `<li class="p-3 rounded-lg bg-cream/60 border border-forest-light" data-meal-index="${i}">
           <div class="flex items-start justify-between gap-3">
             <div><h5 class="font-heading font-semibold text-charcoal">${SLOT_LABEL[pm.slot]}</h5>
-              <p class="text-charcoal">${esc(meal.name)}</p>
+              <p class="text-charcoal">${esc(shown.name)}</p>
               <p class="text-xs text-charcoal/60">${fmt(Math.round(n.kcal))} calories · ${Math.round(n.protein)} g protein</p></div>
-            <button type="button" class="mp-swap touch-manipulation shrink-0 min-h-[44px] px-4 rounded-lg bg-forest-light text-forest-dark font-semibold text-sm hover:bg-forest hover:text-cream focus-visible:outline-2 focus-visible:outline-forest motion-reduce:transition-none transition-colors" data-index="${i}" aria-label="Swap ${SLOT_LABEL[pm.slot].toLowerCase()}: ${esc(meal.name)}">Swap</button>
+            <button type="button" class="mp-swap touch-manipulation shrink-0 min-h-[44px] px-4 rounded-lg bg-forest-light text-forest-dark font-semibold text-sm hover:bg-forest hover:text-cream focus-visible:outline-2 focus-visible:outline-forest motion-reduce:transition-none transition-colors" data-index="${i}" aria-label="Swap ${SLOT_LABEL[pm.slot].toLowerCase()}: ${esc(shown.name)}">Swap</button>
           </div>
           <ul class="mt-2 list-disc pl-5 text-charcoal/75 space-y-0.5">${items}</ul>
+          ${shown.notes.length ? `<ul class="mp-notes mt-2 space-y-0.5 text-xs text-charcoal/80" aria-label="Notes">${shown.notes.map((t) => `<li>Note: ${esc(t)}</li>`).join('')}</ul>` : ''}
           <p class="mp-swap-msg mt-1 text-xs text-charcoal/80" aria-live="polite">${i === focusIndex ? esc(message) : ''}</p>
         </li>`;
       }).join('')}</ol>
       <p class="mt-3 p-3 rounded-lg bg-white border border-amber-600/40 text-sm font-semibold text-charcoal" role="note">${esc(ALLERGY_NOTE)}</p>
       <p class="mt-2 text-xs text-charcoal/60">Salt, herbs and spices are not listed or counted. Some spice mixes contain gluten, nuts or other allergens, so check them too. Packaged breads, tofu, milks and sauces vary by brand; when we weren't sure an ingredient was free of an allergen, we treated it as containing it.</p>
-      <p class="mt-1 text-xs text-charcoal/60">Nutrition values come from <a href="${FDC_URL}" target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">USDA FoodData Central</a> (public domain). Meat and fish weights are cooked weights. All numbers are estimates.</p>`;
+      ${req.diet === 'jain' ? `<p class="mt-2 text-xs text-charcoal/80">${esc(JAIN_PRACTICE_NOTE)}</p>` : ''}
+      <p class="mt-1 text-xs text-charcoal/60">Nutrition values come from <a href="${FDC_URL}" target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">USDA FoodData Central</a> (public domain)${sourcesUsed(plan.meals.map((pm) => MEAL_BY_ID[pm.id])).has('CoFID 2021') ? `. Paneer values come from <a href="${COFID_URL}" target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">McCance and Widdowson's Composition of Foods Integrated Dataset 2021</a> (Public Health England), which contains public sector information licensed under the <a href="${OGL_URL}" target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">Open Government Licence v3.0</a>` : ''}. Meat and fish weights are cooked weights. All numbers are estimates.</p>`;
     root.querySelectorAll<HTMLButtonElement>('.mp-swap').forEach((b) => b.addEventListener('click', () => swap(Number(b.dataset.index))));
     if (focusIndex >= 0) root.querySelector<HTMLButtonElement>(`.mp-swap[data-index="${focusIndex}"]`)?.focus({ preventScroll: true });
   };
@@ -140,7 +145,7 @@ export function showMealPlan(root: HTMLElement, opts: { plan: MealPlan | null; r
     if (!next) { draw(i, 'No other meal fits all your choices for this slot, so we kept this one.'); return; }
     plan = next;
     opts.onChange?.(plan);
-    draw(i, `Swapped to ${MEAL_BY_ID[plan.meals[i].id].name}. Portions in the other meals may have changed slightly to keep the day on target.`);
+    draw(i, `Swapped to ${mealDisplay(MEAL_BY_ID[plan.meals[i].id], req).name}. Portions in the other meals may have changed slightly to keep the day on target.`);
   };
   draw();
 }

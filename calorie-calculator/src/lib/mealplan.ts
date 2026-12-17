@@ -1,7 +1,7 @@
 // Meal-plan builder: picks complete meals that fit the visitor's diet, food style and foods to avoid,
 // then adjusts portions in household steps so the day lands within 5% of the calorie target
 // (never under the weight-loss minimum) and inside the protein range.
-// Nutrition comes from USDA FoodData Central (data/meal-plan-data.ts). Pure functions: no DOM.
+// Nutrition comes from USDA FoodData Central and, for paneer, CoFID 2021 (data/meal-plan-data.ts). Pure functions: no DOM.
 import { FOODS, MEALS } from '../data/meal-plan-data';
 import type { FoodData, MealData } from './mealplan-types';
 
@@ -15,7 +15,7 @@ export const DIETS: { id: Diet; label: string; note: string }[] = [
   { id: 'vegetarian', label: 'Vegetarian', note: 'No meat, fish or eggs' },
   { id: 'veg-egg', label: 'Vegetarian + egg', note: 'No meat or fish' },
   { id: 'vegan', label: 'Vegan', note: 'No animal foods, dairy or honey' },
-  { id: 'jain', label: 'Jain', note: 'Vegetarian, no eggs or honey, no onion, garlic, potatoes or other root vegetables' },
+  { id: 'jain', label: 'Jain', note: 'Vegetarian, no eggs or honey, no onion, garlic, ginger, potatoes or other root vegetables' },
   { id: 'non-veg', label: 'Non-vegetarian', note: 'Includes meat and fish' },
 ];
 
@@ -101,11 +101,54 @@ export function mealAllowed(meal: MealData, diet: Diet, avoid: Allergen[]): bool
   return !DIET_BLOCK[diet].some((t) => tags.has(t)) && !avoid.some((a) => tags.has(a));
 }
 
+/** Beef and pork are never part of the Indian style. */
+const STYLE_NEVER: Partial<Record<Style, string[]>> = { indian: ['beef', 'pork'] };
+
 export function candidates(slot: Slot, prefs: Prefs): MealData[] {
   const type = SLOT_TYPE[slot];
+  const never = STYLE_NEVER[prefs.style] ?? [];
   return mealsTyped.filter((m) => m.types.includes(type)
     && (prefs.style === 'mix' || m.styles.includes(prefs.style))
+    && !never.some((t) => mealTags(m).has(t))
     && mealAllowed(m, prefs.diet, prefs.avoid));
+}
+
+// ---------- notes that depend on the visitor's choices ----------
+const MEAT_FREE: Diet[] = ['vegetarian', 'veg-egg', 'vegan', 'jain'];
+const LACTO_VEG: Diet[] = ['vegetarian', 'veg-egg', 'jain'];
+export function noteApplies(cond: string, prefs: Pick<Prefs, 'diet' | 'avoid'>): boolean {
+  const meatFree = MEAT_FREE.includes(prefs.diet);
+  const av = (a: Allergen) => prefs.avoid.includes(a);
+  switch (cond) {
+    case 'all': return true;
+    case 'meatfree': return meatFree;
+    case 'nofish': return meatFree || av('fish');
+    case 'noseafood': return meatFree || av('fish') || av('shellfish');
+    case 'nomeatstock': return meatFree || av('pork') || av('beef');
+    case 'noegg': return ['vegetarian', 'vegan', 'jain'].includes(prefs.diet) || av('egg');
+    case 'nodairy': return prefs.diet === 'vegan' || av('dairy');
+    case 'vegcheese': return LACTO_VEG.includes(prefs.diet);
+    case 'gelatin': return LACTO_VEG.includes(prefs.diet) || av('pork') || av('beef');
+    case 'jain': return prefs.diet === 'jain';
+    case 'gluten': return av('gluten');
+  }
+  return false;
+}
+/** The meal's name and notes for these choices (e.g. "miso soup made without fish stock (dashi)"). */
+export function mealDisplay(meal: MealData, prefs: Pick<Prefs, 'diet' | 'avoid'>): { name: string; notes: string[] } {
+  const alt = (meal.alt ?? []).find(([c]) => noteApplies(c, prefs));
+  const notes: string[] = [];
+  const add = (n: string[]) => { if (noteApplies(n[0], prefs) && !notes.includes(n[1])) notes.push(n[1]); };
+  (meal.notes ?? []).forEach(add);
+  for (const [k] of meal.items as [string, number][]) (foodsTyped[k].notes ?? []).forEach(add);
+  return { name: alt ? alt[1] : meal.name, notes };
+}
+export const JAIN_PRACTICE_NOTE = 'Jain practice varies. Some people also avoid other foods, such as certain vegetables or fermented foods, so adjust the plan to your own practice.';
+/** Sources used by these meals, for the citation under a plan. */
+export function sourcesUsed(meals: MealData[]): Set<string> {
+  const s = new Set<string>();
+  for (const m of meals) for (const [k] of m.items as [string, number][]) s.add(foodsTyped[k].source);
+  return s;
 }
 
 // ---------- protein ----------
@@ -310,7 +353,8 @@ export function buildPlan(req: PlanRequest): MealPlan | null {
     const n = mealNutrition(m, base);
     return (n.protein * 4) / n.kcal;
   };
-  for (let attempt = 0; attempt < 80; attempt++) {
+  // Up to 200 tries; almost every day is found in the first few, tight ones (e.g. vegan at 1,200 kcal) need more.
+  for (let attempt = 0; attempt < 200; attempt++) {
     const used = new Set<string>();
     const chosen: MealData[] = [];
     for (let si = 0; si < slots.length; si++) {
@@ -379,6 +423,16 @@ export function fraction(n: number): string {
   return s || '0';
 }
 function ozText(g: number) { return fraction(Math.round((g / 28.3495) * 4) / 4); }
+/** Cups as a cook would say them: "2 tbsp", "¼ cup + 2 tbsp", "1½ cups". 1 cup = 16 tbsp. */
+export function cupText(cups: number): string {
+  const tbspTotal = Math.round(cups * 16);
+  const quarters = Math.floor(tbspTotal / 4);
+  const tbsp = tbspTotal - quarters * 4;
+  const parts: string[] = [];
+  if (quarters) parts.push(`${fraction(quarters / 4)} ${quarters > 4 ? 'cups' : 'cup'}`);
+  if (tbsp || !quarters) parts.push(`${tbsp} tbsp`);
+  return parts.join(' + ');
+}
 
 /** e.g. "¾ cup (119 g)" or "119 g (¾ cup)", "2 large eggs (100 g)", "4 oz (113 g)". */
 export function amountText(foodKey: string, amount: number, units: Units): string {
@@ -387,11 +441,15 @@ export function amountText(foodKey: string, amount: number, units: Units): strin
   const g = Math.round(gramsOf(f, amount));
   switch (u[0]) {
     case 'g': return units === 'imperial' ? `${ozText(g)} oz (${g} g)` : `${g} g`;
-    case 'cup': return units === 'imperial' ? `${fraction(amount)} cup (${g} g)` : `${g} g (${fraction(amount)} cup)`;
-    case 'cupl': return units === 'imperial' ? `${fraction(amount)} cup (${g} g)` : `${Math.round(amount * 240)} ml (${g} g)`;
+    case 'cup': return units === 'imperial' ? `${cupText(amount)} (${g} g)` : `${g} g (${cupText(amount)})`;
+    case 'cupl': return units === 'imperial' ? `${cupText(amount)} (${g} g)` : `${Math.round(amount * 240)} ml (${g} g)`;
     case 'tbsp': return `${fraction(amount)} tbsp (${g} g)`;
     case 'tsp': return `${fraction(amount)} tsp (${g} g)`;
-    case 'piece': return `${fraction(amount)} ${amount <= 1 ? u[2] : u[3]} (${g} g)`;
+    case 'piece': {
+      const label = `${fraction(amount)} ${amount <= 1 ? u[2] : u[3]}`;
+      // "2 roti (Indian whole-wheat flatbread), 86 g" reads better than two brackets in a row.
+      return label.endsWith(')') ? `${label}, ${g} g` : `${label} (${g} g)`;
+    }
   }
   return `${g} g`;
 }
