@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
+import { AUTHOR } from '../data/author';
 ---
 
 <Layout
@@ -24,6 +25,11 @@ import Layout from '../layouts/Layout.astro';
       <p>
         I'm Tanish Furqan, a web developer from Bangalore.
       </p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Tanish Furqan online">
+        {AUTHOR.links.map((l) => (
+          <li><a href={l.url} target="_blank" rel="me noopener noreferrer" class="text-forest underline hover:text-forest-dark">{l.label}</a></li>
+        ))}
+      </ul>
 
       <h2 class="font-heading text-xl md:text-2xl font-bold text-charcoal">How the numbers are calculated</h2>
       <p>

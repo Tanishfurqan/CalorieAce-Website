@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import MedicalNote from '../../components/MedicalNote.astro';
 import Sources from '../../components/Sources.astro';
 import { SOURCES } from '../../data/sources';
+import { AUTHOR, AUTHOR_PERSON } from '../../data/author';
 ---
 
 <Layout
@@ -16,7 +17,7 @@ import { SOURCES } from '../../data/sources';
       Calorie Surplus Explained: How to Gain Weight <span class="text-forest">Healthily</span>
     </h1>
 
-    <p class="mt-2 font-body text-sm text-gray-soft">Published August 14, 2026 · Updated December 17, 2026</p>
+    <p class="mt-2 font-body text-sm text-gray-soft">By <a href={AUTHOR.aboutPath} rel="author" class="text-forest underline hover:text-forest-dark">{AUTHOR.name}</a> · Published August 14, 2026 · Updated December 17, 2026</p>
 
     <img
       src="/blog-surplus.webp"
@@ -205,9 +206,12 @@ import { SOURCES } from '../../data/sources';
   "description": "Learn what a calorie surplus is, how big it should be for healthy weight gain, common myths, and why pairing it with strength training matters — backed by nutrition guidance.",
   "datePublished": "2026-08-14",
   "dateModified": "2026-12-17",
-  "author": {
+  "author": AUTHOR_PERSON,
+  "publisher": {
     "@type": "Organization",
-    "name": "CalorieAce"
+    "name": "CalorieAce",
+    "url": "https://calorieace.com/",
+    "logo": { "@type": "ImageObject", "url": "https://calorieace.com/logoo.webp" }
   }
 })}>
 </script>

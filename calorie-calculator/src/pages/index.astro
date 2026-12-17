@@ -4,6 +4,7 @@ import MedicalNote from '../components/MedicalNote.astro';
 import AudienceNote from '../components/AudienceNote.astro';
 import Sources from '../components/Sources.astro';
 import { SOURCES } from '../data/sources';
+import { AUTHOR_PERSON } from '../data/author';
 ---
 
 <Layout
@@ -451,7 +452,8 @@ import { SOURCES } from '../data/sources';
   "@type": "Organization",
   "name": "CalorieAce",
   "url": "https://calorieace.com/",
-  "logo": "https://calorieace.com/logoo.webp"
+  "logo": "https://calorieace.com/logoo.webp",
+  "founder": AUTHOR_PERSON
 })}>
 </script>
 
