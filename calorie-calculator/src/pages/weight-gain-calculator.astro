@@ -51,14 +51,14 @@ import { SOURCES } from '../data/sources';
           <label for="weight" class="block text-sm font-medium text-charcoal/80">
             Weight (<span id="weight-unit-label">kg</span>)
           </label>
-          <input type="number" id="weight" value="60" min="1" inputmode="decimal" class="mt-1.5 block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest" />
+          <input type="number" id="weight" value="60" step="any" min="1" inputmode="decimal" class="mt-1.5 block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest" />
         </div>
  
         <div>
           <label class="block text-sm font-medium text-charcoal/80" id="height-label">Height (cm)</label>
  
           <div id="height-cm-input" class="mt-1.5">
-            <input type="number" id="height" value="170" min="1" inputmode="decimal" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest" />
+            <input type="number" id="height" value="170" step="any" min="1" inputmode="decimal" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest" />
           </div>
  
           <div id="height-ftin-input" class="mt-1.5 hidden grid grid-cols-2 gap-2">
@@ -68,7 +68,7 @@ import { SOURCES } from '../data/sources';
             </div>
             <div>
               <span class="text-xs text-gray-soft">Inches</span>
-              <input type="number" id="height-inches" min="0" max="11" value="7" inputmode="numeric" class="mt-0.5 block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest" />
+              <input type="number" id="height-inches" step="any" min="0" max="11.99" value="7" inputmode="decimal" class="mt-0.5 block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest" />
             </div>
           </div>
         </div>
@@ -158,7 +158,7 @@ import { SOURCES } from '../data/sources';
           <label for="roadmap-target-weight" class="block text-sm font-medium text-charcoal/80">
             Target Weight (<span id="roadmap-target-weight-unit-label">kg</span>)
           </label>
-          <input type="number" id="roadmap-target-weight" min="1" inputmode="decimal" placeholder="e.g. 70" class="mt-1.5 block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest" />
+          <input type="number" id="roadmap-target-weight" step="any" min="1" inputmode="decimal" placeholder="e.g. 70" class="mt-1.5 block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest" />
           <p id="roadmap-target-weight-error" class="mt-1 font-body text-xs text-amber-600 hidden">
             Enter a target weight higher than your current weight.
           </p>
@@ -244,6 +244,7 @@ import { SOURCES } from '../data/sources';
             <p id="rm-protein" class="font-semibold text-charcoal"></p>
           </div>
         </div>
+        <p class="mt-2 font-body text-xs text-charcoal/70">If you have kidney disease, ask your doctor or dietitian before increasing your protein.</p>
  
         <h4 class="mt-5 font-heading font-semibold text-charcoal">Milestones</h4>
         <ul id="rm-milestones" class="mt-2 font-body text-sm text-charcoal/80 space-y-1"></ul>
@@ -386,6 +387,7 @@ import { SOURCES } from '../data/sources';
         { ...SOURCES.bulkingReview, supports: "a surplus of about 10–20% and gain of about 0.25–0.5% of body weight a week to limit unnecessary fat" },
         { ...SOURCES.rule3500, supports: "the 7,700 kcal/kg rule is a rough estimate that becomes less accurate over time" },
         { ...SOURCES.cdcBmi, supports: "a healthy adult BMI is 18.5 to less than 25, and BMI is a screening measure" },
+        { ...SOURCES.niddkKidney, supports: "people with chronic kidney disease should work with a dietitian or health care professional on how much protein to eat" },
       ]} />
   </main>
 </Layout>

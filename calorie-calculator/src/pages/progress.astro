@@ -90,7 +90,7 @@ import Layout from '../layouts/Layout.astro';
           <input type="date" id="log-date" inputmode="none" class="w-full rounded-lg border-gray-200 bg-cream text-sm py-2" required />
         </div>
         <div class="flex gap-2">
-          <input type="number" id="log-weight" step="0.1" inputmode="decimal" placeholder="Weight (kg)" class="flex-1 min-w-0 rounded-lg border-gray-200 bg-cream text-sm py-2" required />
+          <input type="number" id="log-weight" step="any" inputmode="decimal" placeholder="Weight (kg)" class="flex-1 min-w-0 rounded-lg border-gray-200 bg-cream text-sm py-2" required />
           <button type="submit" class="touch-manipulation shrink-0 bg-forest text-cream font-body text-sm font-semibold px-4 rounded-lg hover:bg-forest-dark transition-colors">Add</button>
         </div>
       </form>
@@ -125,6 +125,7 @@ import Layout from '../layouts/Layout.astro';
             <p id="rd-protein" class="font-semibold text-charcoal"></p>
           </div>
         </div>
+        <p class="mt-2 font-body text-xs text-charcoal/70">If you have kidney disease, ask your doctor or dietitian before increasing your protein.</p>
 
         <h4 class="mt-5 font-heading font-semibold text-charcoal">Milestones</h4>
         <ul id="rd-milestones" class="mt-2 font-body text-sm text-charcoal/80 space-y-1"></ul>
@@ -356,8 +357,15 @@ import Layout from '../layouts/Layout.astro';
 
     // A saved weight-loss target below the floor (made by an older version) is raised to the floor.
     const floor = calorieFloor(profile.gender);
-    const belowFloor = !isGain && Number(data.target.dailyCalories) < floor;
-    if (belowFloor) {
+    // Plans saved before height was recorded can't be checked against the BMI rule,
+    // so we don't show their old calorie target or meal plan.
+    const noHeight = !profile.heightCm;
+    const belowFloor = !noHeight && !isGain && Number(data.target.dailyCalories) < floor;
+    const needsRecalc = noHeight || belowFloor;
+    if (noHeight) {
+      planSafetyNotice.textContent = `This saved plan was made with an older version of CalorieAce that didn't record your height, so we can't check it against our current safety guidelines. Please recalculate on the ${isGain ? 'weight gain' : 'weight loss'} calculator to get an up-to-date calorie target and meal plan.`;
+      planSafetyNotice.classList.remove('hidden');
+    } else if (belowFloor) {
       planSafetyNotice.textContent = `This saved plan was made with an older version of CalorieAce and set a daily target of ${fmt(Number(data.target.dailyCalories))} calories, below the ${fmt(floor)}-calorie minimum that weight-loss guidelines use for ${sexWord(profile.gender)}. We now show ${fmt(floor)} calories instead. Please re-create your roadmap on the weight loss calculator for an updated timeline and meal plan.`;
       planSafetyNotice.classList.remove('hidden');
     }
@@ -399,9 +407,9 @@ import Layout from '../layouts/Layout.astro';
     // Roadmap details (collapsed by default — populated here, revealed via toggle button)
     const totalChangeKg = isGain ? data.target.totalToGain : data.target.totalToLose;
     rdTotal.textContent = `${totalChangeKg} kg`;
-    rdTimeframe.textContent = belowFloor ? 'Re-create your roadmap' : `~${data.target.weeks} weeks`;
-    rdCalories.textContent = `${belowFloor ? floor : data.target.dailyCalories} cal`;
-    rdProtein.textContent = `${data.target.dailyProtein} g`;
+    rdTimeframe.textContent = needsRecalc ? 'Re-create your roadmap' : `~${data.target.weeks} weeks`;
+    rdCalories.textContent = noHeight ? 'Please recalculate' : `${belowFloor ? floor : data.target.dailyCalories} cal`;
+    rdProtein.textContent = noHeight ? 'Please recalculate' : `${data.target.dailyProtein} g`;
 
     rdMilestones.innerHTML = '';
     let prevMilestone = startWeight;
@@ -413,10 +421,12 @@ import Layout from '../layouts/Layout.astro';
     });
 
     rdMealplan.innerHTML = '';
-    if (belowFloor) {
-      rdMealplan.textContent = 'This meal plan was built for a target below the minimum, so it is hidden. Re-create your roadmap to get a new one.';
+    if (needsRecalc) {
+      rdMealplan.textContent = noHeight
+        ? 'This meal plan is hidden until you recalculate your roadmap.'
+        : 'This meal plan was built for a target below the minimum, so it is hidden. Re-create your roadmap to get a new one.';
     }
-    (belowFloor ? [] : data.mealPlan)?.forEach((meal: any[], i: number) => {
+    (needsRecalc ? [] : data.mealPlan)?.forEach((meal: any[], i: number) => {
       const div = document.createElement('div');
       const totalCal = meal.reduce((s: number, m: any) => s + m.calories, 0);
       const totalProtein = meal.reduce((s: number, m: any) => s + m.protein, 0);

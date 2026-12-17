@@ -68,7 +68,7 @@ import { SOURCES } from '../data/sources';
         <div>
           <label for="weight" class="block text-xs font-semibold tracking-wide text-gray-soft uppercase">Weight</label>
           <div class="mt-1.5 relative">
-            <input type="number" id="weight" value="70" min="1" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-12" />
+            <input type="number" id="weight" value="70" step="any" min="1" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-12" />
             <span id="weight-unit-label" class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-soft">kg</span>
           </div>
         </div>
@@ -78,7 +78,7 @@ import { SOURCES } from '../data/sources';
           <label class="block text-xs font-semibold tracking-wide text-gray-soft uppercase" id="height-label" for="height">Height</label>
 
           <div id="height-cm-input" class="mt-1.5 relative">
-            <input type="number" id="height" value="170" min="1" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-12" />
+            <input type="number" id="height" value="170" step="any" min="1" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-12" />
             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-soft">cm</span>
           </div>
 
@@ -88,7 +88,7 @@ import { SOURCES } from '../data/sources';
               <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-soft">ft</span>
             </div>
             <div class="relative">
-              <input type="number" id="height-inches" aria-label="Height in inches" min="0" max="11" value="7" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-10" />
+              <input type="number" id="height-inches" aria-label="Height in inches" step="any" min="0" max="11.99" inputmode="decimal" value="7" class="block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest pr-10" />
               <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-soft">in</span>
             </div>
           </div>

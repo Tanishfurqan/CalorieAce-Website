@@ -137,6 +137,11 @@ export const SOURCES = {
     publisher: 'MedlinePlus, U.S. National Library of Medicine (NIH)',
     url: 'https://medlineplus.gov/ency/article/002469.htm',
   },
+  niddkKidney: {
+    title: 'Healthy Eating for Adults with Chronic Kidney Disease',
+    publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)',
+    url: 'https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/eating-nutrition',
+  },
   medlineProtein: {
     title: 'Protein in diet',
     publisher: 'MedlinePlus, U.S. National Library of Medicine (NIH)',
