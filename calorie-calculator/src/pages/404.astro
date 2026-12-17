@@ -1,10 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+// Always answer with a real 404 status.
+Astro.response.status = 404;
 ---
 
 <Layout
   title="Page Not Found - CalorieAce"
   description="The page you're looking for doesn't exist. Head back to the calorie calculator homepage."
+  robots="noindex"
+  canonical={false}
 >
   <main class="max-w-2xl mx-auto px-4 py-24 text-center">
     <p class="font-heading text-6xl font-bold text-forest">404</p>
@@ -19,7 +24,7 @@ import Layout from '../layouts/Layout.astro';
       <a href="/" class="bg-forest text-cream font-body font-semibold py-3 px-6 rounded-full hover:bg-forest-dark transition-colors">
         Go to Calorie Calculator
       </a>
-      <a href="/weight-loss-calculator" class="bg-forest-light text-forest-dark font-body font-semibold py-3 px-6 rounded-full hover:bg-forest hover:text-cream transition-colors">
+      <a href="/weight-loss-calculator/" class="bg-forest-light text-forest-dark font-body font-semibold py-3 px-6 rounded-full hover:bg-forest hover:text-cream transition-colors">
         Weight Loss Calculator
       </a>
     </div>

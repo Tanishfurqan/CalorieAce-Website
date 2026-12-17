@@ -88,7 +88,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Why Calorie Needs Vary So Much</h2>
         <p>
-          Your basal metabolic rate (BMR) — the energy your body burns just existing — depends on your lean mass, height, age, and genetics, and two people of the same age and weight can have BMRs that differ by 300 or more calories. On top of that, everyday movement like fidgeting, standing, and walking around adds up too, and varies a lot from person to person. Our full <a href="/blog/what-is-bmr" class="text-forest underline hover:text-forest-dark">BMR guide</a> breaks down exactly what goes into that number and how it's calculated.
+          Your basal metabolic rate (BMR) — the energy your body burns just existing — depends on your lean mass, height, age, and genetics, and two people of the same age and weight can have BMRs that differ by 300 or more calories. On top of that, everyday movement like fidgeting, standing, and walking around adds up too, and varies a lot from person to person. Our full <a href="/blog/what-is-bmr/" class="text-forest underline hover:text-forest-dark">BMR guide</a> breaks down exactly what goes into that number and how it's calculated.
         </p>
       </section>
 
@@ -125,7 +125,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Does Weight Goal Change the Number?</h2>
         <p>
-          The ranges above generally describe maintenance calories — what keeps your weight stable. If your goal is to lose weight, you'd typically eat somewhat below that number (a deficit); if your goal is to gain weight, somewhat above it (a surplus). The size of that adjustment matters for both speed and sustainability — our guides on <a href="/blog/calorie-deficit-explained" class="text-forest underline hover:text-forest-dark">calorie deficits</a> and <a href="/blog/calorie-surplus-explained" class="text-forest underline hover:text-forest-dark">calorie surpluses</a> cover how to size that adjustment safely.
+          The ranges above generally describe maintenance calories — what keeps your weight stable. If your goal is to lose weight, you'd typically eat somewhat below that number (a deficit); if your goal is to gain weight, somewhat above it (a surplus). The size of that adjustment matters for both speed and sustainability — our guides on <a href="/blog/calorie-deficit-explained/" class="text-forest underline hover:text-forest-dark">calorie deficits</a> and <a href="/blog/calorie-surplus-explained/" class="text-forest underline hover:text-forest-dark">calorie surpluses</a> cover how to size that adjustment safely.
         </p>
       </section>
 
@@ -180,7 +180,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">The Most Accurate Way to Know Your Number</h2>
         <p>
-          General ranges are a helpful starting point, but they can't account for your specific body size, activity level, and goals. The most accurate approach is calculating your BMR and multiplying it by your actual activity level — which is exactly what our calorie calculator does, using the Mifflin-St Jeor equation, one of the most well-validated formulas for this purpose. Once you know your number, our <a href="/blog/how-to-calculate-macros" class="text-forest underline hover:text-forest-dark">macros guide</a> shows how to split it into protein, carbs, and fat.
+          General ranges are a helpful starting point, but they can't account for your specific body size, activity level, and goals. The most accurate approach is calculating your BMR and multiplying it by your actual activity level — which is exactly what our calorie calculator does, using the Mifflin-St Jeor equation, one of the most well-validated formulas for this purpose. Once you know your number, our <a href="/blog/how-to-calculate-macros/" class="text-forest underline hover:text-forest-dark">macros guide</a> shows how to split it into protein, carbs, and fat.
         </p>
       </section>
 
@@ -223,6 +223,7 @@ import Layout from '../../layouts/Layout.astro';
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
+  "mainEntityOfPage": "https://calorieace.com/blog/how-many-calories-per-day/",
   "headline": "How Many Calories Should I Eat a Day?",
   "description": "Learn how many calories you should eat per day based on your age, sex, and activity level, common myths, and get an exact personalized number with our free calculator.",
   "datePublished": "2026-08-13",
@@ -231,5 +232,16 @@ import Layout from '../../layouts/Layout.astro';
     "@type": "Organization",
     "name": "CalorieAce"
   }
+})}>
+</script>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calorieace.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://calorieace.com/guides/" },
+    { "@type": "ListItem", "position": 3, "name": "How Many Calories Should I Eat a Day?", "item": "https://calorieace.com/blog/how-many-calories-per-day/" }
+  ]
 })}>
 </script>

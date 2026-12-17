@@ -34,7 +34,7 @@ import Layout from '../../layouts/Layout.astro';
           A calorie surplus is the flip side of a deficit: you eat more calories than your body burns in a day, giving it the extra energy needed to build new tissue — whether that's muscle, fat, or both, depending on how you approach it.
         </p>
         <p class="mt-3">
-          The "burns" side of that equation is your Total Daily Energy Expenditure (TDEE) — your BMR plus activity and digestion. A surplus only exists relative to that number, so the same 2,800-calorie diet could be a surplus for a smaller, less active person and a deficit for a larger, more active one. If you're unsure what your baseline is, our <a href="/blog/what-is-bmr" class="text-forest underline hover:text-forest-dark">BMR guide</a> explains how it's calculated.
+          The "burns" side of that equation is your Total Daily Energy Expenditure (TDEE) — your BMR plus activity and digestion. A surplus only exists relative to that number, so the same 2,800-calorie diet could be a surplus for a smaller, less active person and a deficit for a larger, more active one. If you're unsure what your baseline is, our <a href="/blog/what-is-bmr/" class="text-forest underline hover:text-forest-dark">BMR guide</a> explains how it's calculated.
         </p>
       </section>
 
@@ -129,7 +129,7 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Protein: The Other Half of the Equation</h2>
         <p>
-          Calories provide the energy for growth, but protein provides the raw material. Most evidence-based recommendations for muscle gain fall in the range of 1.6–2.2g of protein per kg of body weight per day, spread across several meals. Falling short on protein while in a surplus tends to shift more of the weight gained toward fat, even if total calories are on target. For the full math on turning your calorie target into protein, carb, and fat grams, see our <a href="/blog/how-to-calculate-macros" class="text-forest underline hover:text-forest-dark">macros guide</a>.
+          Calories provide the energy for growth, but protein provides the raw material. Most evidence-based recommendations for muscle gain fall in the range of 1.6–2.2g of protein per kg of body weight per day, spread across several meals. Falling short on protein while in a surplus tends to shift more of the weight gained toward fat, even if total calories are on target. For the full math on turning your calorie target into protein, carb, and fat grams, see our <a href="/blog/how-to-calculate-macros/" class="text-forest underline hover:text-forest-dark">macros guide</a>.
         </p>
       </section>
 
@@ -175,7 +175,7 @@ import Layout from '../../layouts/Layout.astro';
 
       <div class="mt-8 p-6 bg-forest-light rounded-2xl text-center">
         <p class="font-body text-charcoal mb-3">Ready to calculate your personalized weight gain calories?</p>
-        <a href="/weight-gain-calculator" class="inline-block bg-forest text-cream font-body font-semibold px-6 py-3 rounded-full hover:bg-forest-dark transition-colors">
+        <a href="/weight-gain-calculator/" class="inline-block bg-forest text-cream font-body font-semibold px-6 py-3 rounded-full hover:bg-forest-dark transition-colors">
           Calculate My Weight Gain Calories
         </a>
       </div>
@@ -186,6 +186,7 @@ import Layout from '../../layouts/Layout.astro';
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
+  "mainEntityOfPage": "https://calorieace.com/blog/calorie-surplus-explained/",
   "headline": "Calorie Surplus Explained: How to Gain Weight Healthily",
   "description": "Learn what a calorie surplus is, how big it should be for healthy weight gain, common myths, and why pairing it with strength training matters — backed by nutrition guidance.",
   "datePublished": "2026-08-14",
@@ -194,5 +195,16 @@ import Layout from '../../layouts/Layout.astro';
     "@type": "Organization",
     "name": "CalorieAce"
   }
+})}>
+</script>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calorieace.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://calorieace.com/guides/" },
+    { "@type": "ListItem", "position": 3, "name": "Calorie Surplus Explained: How to Gain Weight Healthily", "item": "https://calorieace.com/blog/calorie-surplus-explained/" }
+  ]
 })}>
 </script>

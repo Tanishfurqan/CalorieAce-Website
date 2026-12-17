@@ -251,7 +251,7 @@ import Layout from '../layouts/Layout.astro';
         </p>
  
         <!-- Track Progress lives on its own page: /progress -->
-        <a href="/progress" class="touch-manipulation mt-6 block text-center w-full bg-forest-light text-forest-dark font-body font-semibold py-3 rounded-lg hover:bg-forest hover:text-cream transition-colors">
+        <a href="/progress/" class="touch-manipulation mt-6 block text-center w-full bg-forest-light text-forest-dark font-body font-semibold py-3 rounded-lg hover:bg-forest hover:text-cream transition-colors">
           Track Your Progress →
         </a>
       </div>
@@ -270,6 +270,16 @@ import Layout from '../layouts/Layout.astro';
       </p>
     </section>
  
+    <!-- ============ RELATED GUIDES (internal links) ============ -->
+    <section class="mt-12">
+      <h2 class="font-heading text-2xl font-bold text-charcoal">Related guides</h2>
+      <ul class="mt-3 space-y-2 font-body list-disc pl-5">
+        <li><a href="/blog/calorie-surplus-explained/" class="text-forest underline hover:text-forest-dark">Calorie Surplus Explained: How to Gain Weight Healthily</a></li>
+        <li><a href="/blog/how-to-calculate-macros/" class="text-forest underline hover:text-forest-dark">How to Calculate Your Macros (Protein, Carbs, Fat)</a></li>
+        <li><a href="/blog/what-is-bmr/" class="text-forest underline hover:text-forest-dark">What is BMR and Why Does It Matter?</a></li>
+      </ul>
+    </section>
+
     <!-- ============ SECTION 9: FAQ (SEO content + schema) ============ -->
     <section class="mt-12">
       <h2 class="font-heading text-2xl font-bold text-charcoal">Frequently Asked Questions</h2>
@@ -363,6 +373,23 @@ import Layout from '../layouts/Layout.astro';
   </main>
 </Layout>
  
+<!-- WebApplication structured data (JSON-LD) -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CalorieAce Weight Gain Calculator",
+  "url": "https://calorieace.com/weight-gain-calculator/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any (Web-based)",
+  "description": "Free weight gain calorie calculator that gives a personalized daily calorie surplus, weight gain timeline, and meal plan based on age, weight, height, and activity level.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+})}>
+</script>
+
 <!-- SCRIPT 1: FAQ JSON-LD SCHEMA (SEO — do not remove) -->
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",

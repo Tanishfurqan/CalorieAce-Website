@@ -6,9 +6,19 @@ interface Props {
   description: string;
   image?: string;
   noindex?: boolean;
+  /** Overrides the robots meta tag, e.g. "noindex, follow". */
+  robots?: string;
+  /** Set to false to omit canonical and og:url (e.g. on the 404 page). */
+  canonical?: boolean;
 }
 
-const { title, description, image = '/og-default.jpg', noindex = false } = Astro.props;
+const { title, description, image = '/og-default.jpg', noindex = false, robots, canonical = true } = Astro.props;
+
+// Clean canonical URL: always https://calorieace.com + path with a trailing slash,
+// whatever host, protocol or query string was requested.
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(path, Astro.site).href;
+const robotsContent = robots ?? (noindex ? 'noindex, nofollow' : undefined);
 ---
 
 <!doctype html>
@@ -39,14 +49,14 @@ const { title, description, image = '/og-default.jpg', noindex = false } = Astro
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonicalURL} />}
+    {robotsContent && <meta name="robots" content={robotsContent} />}
 
     <!-- Open Graph tags (for WhatsApp, Facebook, LinkedIn previews) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    {canonical && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:image" content={new URL(image, Astro.site)} />
 
     <!-- Twitter Card tags -->
@@ -68,10 +78,10 @@ const { title, description, image = '/og-default.jpg', noindex = false } = Astro
         <!-- Desktop links -->
         <div class="hidden md:flex items-center gap-8">
           <a href="/" class="font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Home</a>
-          <a href="/weight-loss-calculator" class="font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Weight Loss</a>
-          <a href="/weight-gain-calculator" class="font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Weight Gain</a>
-          <a href="/guides" class="font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Guides</a>
-          <a href="/progress" id="nav-progress-link" class="font-body text-sm font-semibold text-forest hover:text-forest-dark transition-colors">My Progress</a>
+          <a href="/weight-loss-calculator/" class="font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Weight Loss</a>
+          <a href="/weight-gain-calculator/" class="font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Weight Gain</a>
+          <a href="/guides/" class="font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Guides</a>
+          <a href="/progress/" id="nav-progress-link" class="font-body text-sm font-semibold text-forest hover:text-forest-dark transition-colors">My Progress</a>
         </div>
 
         <!-- Mobile hamburger button -->
@@ -89,10 +99,10 @@ const { title, description, image = '/og-default.jpg', noindex = false } = Astro
       <div id="mobile-menu" class="hidden md:hidden flex-col bg-cream border-t border-forest-light px-6 py-4 space-y-3">
         <a href="/" class="block font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Home</a>
         <a href="/#calculator" class="block font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Calorie Calculator</a>
-        <a href="/weight-loss-calculator" class="block font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Weight Loss</a>
-        <a href="/weight-gain-calculator" class="block font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Weight Gain</a>
-        <a href="/guides" class="block font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Guides</a>
-        <a href="/progress" id="nav-progress-link-mobile" class="block font-body text-sm font-semibold text-forest hover:text-forest-dark transition-colors">My Progress</a>
+        <a href="/weight-loss-calculator/" class="block font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Weight Loss</a>
+        <a href="/weight-gain-calculator/" class="block font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Weight Gain</a>
+        <a href="/guides/" class="block font-body text-sm font-medium text-gray-soft hover:text-forest transition-colors">Guides</a>
+        <a href="/progress/" id="nav-progress-link-mobile" class="block font-body text-sm font-semibold text-forest hover:text-forest-dark transition-colors">My Progress</a>
       </div>
     </nav>
 
@@ -114,9 +124,9 @@ const { title, description, image = '/og-default.jpg', noindex = false } = Astro
           <div>
             <h3 class="font-heading text-sm font-semibold text-charcoal uppercase tracking-wide">Guides</h3>
 <ul class="mt-3 space-y-2">
-  <li><a href="/guides" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">All Guides</a></li>
-  <li><a href="/blog/how-many-calories-per-day" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">How Many Calories Per Day</a></li>
-  <li><a href="/blog/what-is-bmr" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">What Is BMR</a></li>
+  <li><a href="/guides/" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">All Guides</a></li>
+  <li><a href="/blog/how-many-calories-per-day/" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">How Many Calories Per Day</a></li>
+  <li><a href="/blog/what-is-bmr/" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">What Is BMR</a></li>
 </ul>
           </div>
 
@@ -125,10 +135,10 @@ const { title, description, image = '/og-default.jpg', noindex = false } = Astro
           <div>
             <h3 class="font-heading text-sm font-semibold text-charcoal uppercase tracking-wide">Company</h3>
             <ul class="mt-3 space-y-2">
-              <li><a href="/about-us" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">About Us</a></li>
-              <li><a href="/contact-us" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">Contact Us</a></li>
-              <li><a href="/privacy-policy" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms-and-conditions" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">Terms & Conditions</a></li>
+              <li><a href="/about-us/" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">About Us</a></li>
+              <li><a href="/contact-us/" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">Contact Us</a></li>
+              <li><a href="/privacy-policy/" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms-and-conditions/" class="font-body text-sm text-charcoal/70 hover:text-forest transition-colors">Terms & Conditions</a></li>
             </ul>
           </div>
         </div>

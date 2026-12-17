@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout
   title="Track Your Progress | CalorieAce"
   description="Log your weight and track progress toward your personalized weight loss or weight gain roadmap."
-  noindex={true}
+  robots="noindex, follow"
 >
   <main class="max-w-2xl mx-auto px-4 py-10">
 
@@ -26,10 +26,10 @@ import Layout from '../layouts/Layout.astro';
         You haven't created a roadmap yet. Create one from either calculator to start tracking your progress.
       </p>
       <div class="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="/weight-loss-calculator" class="touch-manipulation bg-forest text-cream font-body font-semibold px-6 py-3 rounded-lg hover:bg-forest-dark transition-colors">
+        <a href="/weight-loss-calculator/" class="touch-manipulation bg-forest text-cream font-body font-semibold px-6 py-3 rounded-lg hover:bg-forest-dark transition-colors">
           Weight Loss Calculator
         </a>
-        <a href="/weight-gain-calculator" class="touch-manipulation bg-forest-light text-forest-dark font-body font-semibold px-6 py-3 rounded-lg hover:bg-forest hover:text-cream transition-colors">
+        <a href="/weight-gain-calculator/" class="touch-manipulation bg-forest-light text-forest-dark font-body font-semibold px-6 py-3 rounded-lg hover:bg-forest hover:text-cream transition-colors">
           Weight Gain Calculator
         </a>
       </div>
@@ -321,7 +321,7 @@ import Layout from '../layouts/Layout.astro';
 
     emptyState.classList.add('hidden');
     progressPanel.classList.remove('hidden');
-    backLink.href = data.goal === 'gain' ? '/weight-gain-calculator' : '/weight-loss-calculator';
+    backLink.href = data.goal === 'gain' ? '/weight-gain-calculator/' : '/weight-loss-calculator/';
 
     const isGain = data.goal === 'gain';
     ppGoalTitle.textContent = isGain ? 'Your Weight Gain Progress' : 'Your Weight Loss Progress';

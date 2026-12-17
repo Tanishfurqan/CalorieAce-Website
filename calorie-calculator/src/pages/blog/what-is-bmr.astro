@@ -128,14 +128,14 @@ import Layout from '../../layouts/Layout.astro';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">From BMR to Your Daily Number</h2>
         <p>
-          BMR alone isn't the number you should eat — it's the starting point. Multiplying it by an activity multiplier gives your full maintenance calories (TDEE), which is what actually determines whether you gain, maintain, or lose weight. For a full breakdown of typical daily calorie ranges by age and activity level, see our guide on <a href="/blog/how-many-calories-per-day" class="text-forest underline hover:text-forest-dark">how many calories you should eat per day</a>.
+          BMR alone isn't the number you should eat — it's the starting point. Multiplying it by an activity multiplier gives your full maintenance calories (TDEE), which is what actually determines whether you gain, maintain, or lose weight. For a full breakdown of typical daily calorie ranges by age and activity level, see our guide on <a href="/blog/how-many-calories-per-day/" class="text-forest underline hover:text-forest-dark">how many calories you should eat per day</a>.
         </p>
       </section>
 
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Building or Losing? BMR Still Matters</h2>
         <p>
-          Whether your goal is weight loss or weight gain, BMR is the anchor your entire calorie target is built on. Our guides on <a href="/blog/calorie-deficit-explained" class="text-forest underline hover:text-forest-dark">calorie deficits</a> and <a href="/blog/calorie-surplus-explained" class="text-forest underline hover:text-forest-dark">calorie surpluses</a> both start from the same TDEE calculation described here — the only difference is which direction you adjust from maintenance.
+          Whether your goal is weight loss or weight gain, BMR is the anchor your entire calorie target is built on. Our guides on <a href="/blog/calorie-deficit-explained/" class="text-forest underline hover:text-forest-dark">calorie deficits</a> and <a href="/blog/calorie-surplus-explained/" class="text-forest underline hover:text-forest-dark">calorie surpluses</a> both start from the same TDEE calculation described here — the only difference is which direction you adjust from maintenance.
         </p>
       </section>
 
@@ -182,6 +182,7 @@ import Layout from '../../layouts/Layout.astro';
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
+  "mainEntityOfPage": "https://calorieace.com/blog/what-is-bmr/",
   "headline": "What is BMR and Why Does It Matter?",
   "description": "Learn what Basal Metabolic Rate (BMR) is, why it makes up most of your daily calorie burn, common myths, and how it's calculated using the Mifflin-St Jeor equation.",
   "datePublished": "2026-08-13",
@@ -190,5 +191,16 @@ import Layout from '../../layouts/Layout.astro';
     "@type": "Organization",
     "name": "CalorieAce"
   }
+})}>
+</script>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calorieace.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://calorieace.com/guides/" },
+    { "@type": "ListItem", "position": 3, "name": "What is BMR and Why Does It Matter?", "item": "https://calorieace.com/blog/what-is-bmr/" }
+  ]
 })}>
 </script>
