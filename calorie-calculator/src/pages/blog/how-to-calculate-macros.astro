@@ -36,7 +36,7 @@ import { SOURCES } from '../../data/sources';
           "Macros" is short for macronutrients — the three types of nutrients that provide your body with energy: protein, carbohydrates, and fat. Every calorie you eat comes from one of these three (alcohol is a fourth source, at about 7 calories per gram, but it's not part of standard macro tracking).
         </p>
         <p class="mt-3">
-          Each macronutrient does more than just supply energy. Protein builds and repairs tissue (including muscle), carbohydrates are the body's preferred fuel source for the brain and high-intensity exercise, and fat supports hormone production and the absorption of certain vitamins. That's part of why extremely restricting any one of them, even while hitting your calorie target, can cause problems over time.
+          Each macronutrient does more than just supply energy. Protein helps your body repair cells and make new ones, carbohydrates are broken down into glucose that your body uses for energy, and fat provides energy and essential fatty acids and helps you absorb vitamins A, D, E and K. That's part of why extremely restricting any one of them, even while hitting your calorie target, can cause problems over time.
         </p>
       </section>
 
@@ -58,17 +58,17 @@ import { SOURCES } from '../../data/sources';
           <li><strong>Fat (g)</strong> = (calories × fat%) ÷ 9</li>
         </ul>
         <p>
-          For example, on a 2,000-calorie target with a 30/40/30 split: 2,000 × 0.30 ÷ 4 = 150g protein, 2,000 × 0.40 ÷ 4 = 200g carbs, and 2,000 × 0.30 ÷ 9 ≈ 67g fat.
+          For example, on a 2,000-calorie target with a 25/45/30 split: 2,000 × 0.25 ÷ 4 = 125g protein, 2,000 × 0.45 ÷ 4 = 225g carbs, and 2,000 × 0.30 ÷ 9 ≈ 67g fat.
         </p>
         <p class="mt-3">
-          As a second example, on a smaller 1,600-calorie target with a higher-protein 35/35/30 split: 1,600 × 0.35 ÷ 4 = 140g protein, 1,600 × 0.35 ÷ 4 = 140g carbs, and 1,600 × 0.30 ÷ 9 ≈ 53g fat. The formulas stay the same regardless of your calorie target — only the inputs change.
+          As a second example, on a smaller 1,600-calorie target with the same 25/45/30 split: 1,600 × 0.25 ÷ 4 = 100g protein, 1,600 × 0.45 ÷ 4 = 180g carbs, and 1,600 × 0.30 ÷ 9 ≈ 53g fat. The formulas stay the same regardless of your calorie target — only the inputs change.
         </p>
       </section>
 
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Macro Grams at a Glance</h2>
         <p class="mb-3">
-          Here's how a balanced 30/40/30 split translates into grams across a few common calorie targets. Use this as a quick reference — the calculator further down gives you an exact personalized number.
+          Here's how a balanced 25/45/30 split translates into grams across a few common calorie targets. Use this as a quick reference — the calculator further down gives you an exact personalized number.
         </p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm border-collapse">
@@ -83,58 +83,57 @@ import { SOURCES } from '../../data/sources';
             <tbody>
               <tr class="border-b border-forest-light/50">
                 <td class="py-2 pr-4">1,400</td>
-                <td class="py-2 pr-4">105</td>
-                <td class="py-2 pr-4">140</td>
+                <td class="py-2 pr-4">88</td>
+                <td class="py-2 pr-4">158</td>
                 <td class="py-2">47</td>
               </tr>
               <tr class="border-b border-forest-light/50">
                 <td class="py-2 pr-4">1,800</td>
-                <td class="py-2 pr-4">135</td>
-                <td class="py-2 pr-4">180</td>
+                <td class="py-2 pr-4">113</td>
+                <td class="py-2 pr-4">203</td>
                 <td class="py-2">60</td>
               </tr>
               <tr class="border-b border-forest-light/50">
                 <td class="py-2 pr-4">2,000</td>
-                <td class="py-2 pr-4">150</td>
-                <td class="py-2 pr-4">200</td>
+                <td class="py-2 pr-4">125</td>
+                <td class="py-2 pr-4">225</td>
                 <td class="py-2">67</td>
               </tr>
               <tr class="border-b border-forest-light/50">
                 <td class="py-2 pr-4">2,400</td>
-                <td class="py-2 pr-4">180</td>
-                <td class="py-2 pr-4">240</td>
+                <td class="py-2 pr-4">150</td>
+                <td class="py-2 pr-4">270</td>
                 <td class="py-2">80</td>
               </tr>
               <tr>
                 <td class="py-2 pr-4">2,800</td>
-                <td class="py-2 pr-4">210</td>
-                <td class="py-2 pr-4">280</td>
+                <td class="py-2 pr-4">175</td>
+                <td class="py-2 pr-4">315</td>
                 <td class="py-2">93</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="mt-3 text-sm text-gray-soft">
-          Figures rounded to the nearest gram using a 30% protein / 40% carbs / 30% fat split.
+          Figures rounded to the nearest gram using a 25% protein / 45% carbs / 30% fat split.
         </p>
       </section>
 
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">What's a Reasonable Split?</h2>
         <p>
-          There's no single universal ratio. The Acceptable Macronutrient Distribution Ranges set by the National Academies (formerly the Institute of Medicine), which the Dietary Guidelines for Americans use, are 10–35% of calories from protein, 45–65% from carbohydrates, and 20–35% from fat for adults. A 30/40/30 split (protein/carbs/fat) is a popular higher-protein starting point and the one our calculator uses, but its 40% carbs sits just below the 45–65% range. If you'd rather stay inside all three ranges, a split such as 25/45/30 or 20/50/30 does that.
+          There's no single universal ratio. The Acceptable Macronutrient Distribution Ranges set by the National Academies (formerly the Institute of Medicine), which the Dietary Guidelines for Americans use, are 10–35% of calories from protein, 45–65% from carbohydrates, and 20–35% from fat for adults. Our calculator uses a 25/45/30 split (protein/carbs/fat), which sits inside all three ranges. These ranges are still the reference in the scientific report for the current 2025–2030 guidelines.
         </p>
       </section>
 
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Adjusting Your Split by Goal</h2>
         <p class="mb-3">
-          While 30/40/30 works as a default, some goals benefit from tilting the ratio:
+          While 25/45/30 works as a default, some goals can call for tilting the ratio:
         </p>
         <ul class="list-disc pl-6 space-y-1">
-          <li><strong>Weight loss:</strong> a higher protein share (around 30–35%, the top of the general range) helps preserve muscle mass in a deficit and tends to improve satiety, making the deficit easier to stick to.</li>
-          <li><strong>Muscle gain:</strong> protein around 25–30% alongside adequate carbs supports both muscle repair and training performance, since carbohydrates fuel higher-intensity workouts.</li>
-          <li><strong>Endurance training:</strong> a higher carbohydrate share (50%+) supports the sustained energy demands of longer training sessions.</li>
+          <li><strong>Weight loss:</strong> a higher protein share (around 30–35%, the top of the general range) helps preserve muscle in a deficit, and protein tends to be filling.</li>
+          <li><strong>Muscle gain:</strong> protein around 25–30% alongside enough carbohydrate to fuel your training. A review for people building muscle suggests at least 3–5 g of carbohydrate per kg of body weight a day.</li>
         </ul>
         <p class="mt-3">
           These are starting points, not rigid rules — personal preference, food tolerance, and how you feel on a given split all matter too.
@@ -144,7 +143,7 @@ import { SOURCES } from '../../data/sources';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Why It's Worth Paying Attention To</h2>
         <p>
-          Hitting your calorie target alone doesn't guarantee good results — two people eating the same 2,000 calories with very different macro splits will feel and perform differently. Protein in particular plays a key role in preserving muscle during weight loss and supporting recovery during weight gain, which is why it's often prioritized regardless of your overall goal. A common practical approach is to set protein first (since it matters most for keeping and building muscle), then split the remaining calories between carbs and fat based on personal preference and activity level.
+          Hitting your calorie target alone doesn't guarantee good results — two people eating the same 2,000 calories with very different macro splits may feel and perform differently. Protein in particular plays a key role in preserving muscle during weight loss and supporting recovery during weight gain, which is why it's often prioritized regardless of your overall goal. A common practical approach is to set protein first (since it matters most for keeping and building muscle), then split the remaining calories between carbs and fat based on personal preference and activity level.
         </p>
       </section>
 
@@ -154,7 +153,7 @@ import { SOURCES } from '../../data/sources';
         <div class="space-y-4 mt-3">
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: Carbs make you gain fat</h3>
-            <p class="mt-1">Carbohydrates themselves don't cause fat gain — an overall calorie surplus does, regardless of which macro it comes from. Carbs are often blamed because refined carb-heavy foods are easy to overeat, not because of anything unique about carbohydrates as a nutrient.</p>
+            <p class="mt-1">Carbohydrates themselves don't cause fat gain; eating more calories than you burn does. In a year-long trial, a healthy low-fat (higher-carb) diet and a healthy low-carb diet led to similar weight loss.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: You need to eat protein immediately after a workout</h3>
@@ -162,7 +161,7 @@ import { SOURCES } from '../../data/sources';
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: Low-fat is always healthier</h3>
-            <p class="mt-1">Dietary fat is essential for hormone production and vitamin absorption, and very low-fat diets can cause deficiencies over time. Fat isn't inherently "bad" — total calories and food quality matter more than avoiding any single macro.</p>
+            <p class="mt-1">Your body needs some fat: it supplies essential fatty acids and helps you absorb vitamins A, D, E and K. The general range for adults is 20–35% of calories from fat.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: There's one perfect macro split for everyone</h3>
@@ -174,7 +173,7 @@ import { SOURCES } from '../../data/sources';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Tracking Macros in Practice</h2>
         <p>
-          Most food labels list grams of protein, carbs, and fat directly, making it possible to track macros using the same nutrition labels you'd check for calories. Many people find it easier to hit protein and calorie targets consistently while treating the carb/fat split more loosely day to day, since total calories and protein tend to matter most for body composition outcomes, with the carb/fat ratio being more about personal preference and performance than a strict requirement.
+          Most food labels list grams of protein, carbs, and fat directly, making it possible to track macros using the same nutrition labels you'd check for calories. Many people find it easier to hit protein and calorie targets consistently while treating the carb/fat split more loosely day to day, since total calories and protein tend to matter most, with the carb/fat ratio within the general ranges being more about preference.
         </p>
         <p class="mt-3">
           A simple way to start: pick 3-4 protein-rich foods you already eat regularly (eggs, chicken, yogurt, lentils, tofu) and build meals around hitting your protein number first. Once protein is consistently on target, layer in carbs and fat based on what keeps you satisfied and energized.
@@ -184,7 +183,7 @@ import { SOURCES } from '../../data/sources';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">See Your Own Macros</h2>
         <p>
-          You don't need to do this math by hand — our calorie calculator automatically breaks your daily calorie target into protein, carbs, and fat grams using the same 4-4-9 method, based on a balanced 30/40/30 split. If you're working toward a specific weight goal, the calculator's Roadmap feature also generates a sample meal plan built around your protein target.
+          You don't need to do this math by hand — our calorie calculator automatically breaks your daily calorie target into protein, carbs, and fat grams using the same 4-4-9 method, based on a 25/45/30 split. If you're working toward a specific weight goal, the calculator's Roadmap feature also generates a sample meal plan built around your protein target.
         </p>
       </section>
 
@@ -219,7 +218,15 @@ import { SOURCES } from '../../data/sources';
       <Sources items={[
         { ...SOURCES.faoEnergy, supports: "protein and carbohydrate provide 4 kcal/g, fat 9 kcal/g and alcohol 7 kcal/g (Atwater general factors)" },
         { ...SOURCES.dga, supports: "adult Acceptable Macronutrient Distribution Ranges: protein 10–35%, carbohydrate 45–65%, fat 20–35% of calories" },
+        { ...SOURCES.dga2025Report, supports: "the current guidelines' scientific report still uses the AMDR (protein 10–35%) and the 0.8 g/kg protein RDA" },
+        { ...SOURCES.medlineProtein, supports: "protein helps the body repair cells and make new ones" },
+        { ...SOURCES.medlineCarbs, supports: "carbohydrates are broken down into glucose for energy" },
+        { ...SOURCES.medlineFats, supports: "fat provides energy and essential fatty acids and helps absorb vitamins A, D, E and K" },
+        { ...SOURCES.proteinDeficitMeta, supports: "protein above about 1.05 g/kg a day kept more lean mass during energy restriction" },
+        { ...SOURCES.thermicEffect, supports: "protein has an important effect on satiety" },
+        { ...SOURCES.bulkingReview, supports: "at least 3–5 g/kg/day of carbohydrate for people building muscle" },
         { ...SOURCES.proteinTiming, supports: "total daily protein, not timing around workouts, was the strongest predictor of muscle growth" },
+        { ...SOURCES.dietfits, supports: "healthy low-carb and low-fat diets produced similar 12-month weight loss" },
       ]} />
 
       <div class="mt-8 p-6 bg-forest-light rounded-2xl text-center">

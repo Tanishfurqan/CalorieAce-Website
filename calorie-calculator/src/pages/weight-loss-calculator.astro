@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MedicalNote from '../components/MedicalNote.astro';
+import AudienceNote from '../components/AudienceNote.astro';
 import Sources from '../components/Sources.astro';
 import { SOURCES } from '../data/sources';
 ---
@@ -93,11 +94,16 @@ import { SOURCES } from '../data/sources';
           </select>
         </div>
  
+        <AudienceNote />
+
         <button type="submit" class="touch-manipulation w-full bg-forest text-cream font-body font-semibold py-3 rounded-lg hover:bg-forest-dark transition-colors">
           Calculate My Weight Loss Calories
         </button>
       </form>
- 
+
+      <!-- Safety message (under 18, underweight, maintenance at/below the floor, invalid input) -->
+      <div id="result-message" role="status" class="mt-8 hidden scroll-mt-24 p-4 rounded-xl bg-forest-light font-body text-sm text-charcoal"></div>
+
       <!-- ============ SECTION 3: CALCULATOR RESULT ============ -->
       <div id="result" class="mt-8 hidden scroll-mt-24">
         <div class="flex flex-col items-center">
@@ -121,6 +127,8 @@ import { SOURCES } from '../data/sources';
           </div>
           <p class="mt-2 font-body text-sm text-gray-soft text-center">to lose weight</p>
         </div>
+
+        <p id="result-floor-note" class="mt-4 hidden p-3 rounded-lg bg-amber-50 font-body text-sm text-charcoal"></p>
 
         <div class="mt-5 bg-forest-light rounded-xl p-4 text-center">
           <p class="text-xs font-semibold text-gray-soft uppercase">Maintenance Level</p>
@@ -157,9 +165,7 @@ import { SOURCES } from '../data/sources';
           <p id="roadmap-target-weight-error" class="mt-1 font-body text-xs text-amber-600 hidden">
             Enter a target weight lower than your current weight.
           </p>
-          <p id="roadmap-target-weight-danger" class="mt-1 font-body text-xs text-red-600 font-medium hidden">
-            This target isn't medically safe to plan for. Please consult a doctor or registered dietitian before pursuing a weight-loss goal this extreme.
-          </p>
+          <p id="roadmap-target-weight-danger" class="mt-1 font-body text-xs text-charcoal font-medium hidden"></p>
         </div>
 
         <div class="mt-4">
@@ -277,7 +283,7 @@ import { SOURCES } from '../data/sources';
         How this calculator works
       </h2>
       <p class="mt-2 font-body text-gray-soft">
-        We first calculate your maintenance calories (TDEE) using the Mifflin-St Jeor formula, then subtract your chosen daily deficit. A deficit of 500 calories per day is the most commonly recommended pace, leading to about 0.5 kg of weight loss per week.
+        We first calculate your maintenance calories (TDEE) using the Mifflin-St Jeor formula, then subtract your chosen daily deficit. Clinical guidelines use deficits of 500 or 750 calories a day; 500 a day works out to about 0.5 kg a week. We never set a target below 1,200 calories a day for women or 1,500 for men, and we don't give weight-loss plans when BMI is under 18.5.
       </p>
     </section>
  
@@ -303,7 +309,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              A deficit of 300 to 500 calories below your maintenance level per day is considered safe and sustainable for most people.
+              A deficit of about 500 calories a day below your maintenance level is a common starting point; clinical guidelines use deficits of 500 or 750. We never go below 1,200 calories a day for women or 1,500 for men.
             </p>
           </div>
         </div>
@@ -363,7 +369,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              Treat it as an upper limit. 1 kg (about 2.2 lb) a week is at the top of the gradual pace of about 0.5–1 kg (1–2 lb) a week that the CDC links with keeping weight off. It's one of the speed options above. Losing much faster than that usually means an unsustainably low calorie intake, which can lead to muscle loss and rebound weight gain.
+              Treat it as an upper limit. 1 kg (about 2.2 lb) a week is at the top of the gradual pace of about 0.5–1 kg (1–2 lb) a week that the CDC links with keeping weight off. It's one of the speed options above. If 1 kg a week would take you below 1,200 calories (women) or 1,500 (men), the calculator uses the minimum instead and shows you the slower, realistic pace.
             </p>
           </div>
         </div>
@@ -385,7 +391,7 @@ import { SOURCES } from '../data/sources';
       <MedicalNote />
 
       <Sources items={[
-        { ...SOURCES.obesityGuideline, supports: "weight-loss diets of 1,200–1,500 calories a day for women and 1,500–1,800 for men" },
+        { ...SOURCES.obesityGuideline, supports: "deficits of 500 or 750 calories a day; weight-loss diets of 1,200–1,500 calories a day for women and 1,500–1,800 for men; very-low-calorie diets are medically supervised" },
         { ...SOURCES.rule3500, supports: "the 7,700 kcal/kg (3,500 kcal/lb) rule overestimates weight loss over time" },
         { ...SOURCES.cdcBmi, supports: "a healthy adult BMI is 18.5 to less than 25, and BMI is a screening measure" },
         { ...SOURCES.cdcLosingWeight, supports: "losing about 1–2 lb (0.5–1 kg) a week is linked with keeping weight off" },
@@ -420,7 +426,7 @@ import { SOURCES } from '../data/sources';
       "name": "How many calories should I cut to lose weight?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A deficit of 300 to 500 calories below maintenance per day is safe and sustainable for most people."
+        "text": "A deficit of about 500 calories a day below maintenance is a common starting point; clinical guidelines use deficits of 500 or 750. We never go below 1,200 calories a day for women or 1,500 for men."
       }
     },
     {
@@ -477,9 +483,13 @@ import { SOURCES } from '../data/sources';
  
 <!-- SCRIPT 2: CALCULATOR LOGIC (units, gender, BMR/TDEE, submit + auto-scroll) -->
 <script>
+  import { checkInputs, bmi, planLoss, formatRate, MESSAGES, MIN_HEALTHY_BMI } from '../lib/safety';
+
   let currentUnitSystem: 'metric' | 'imperial' = 'metric';
- 
+
   const form = document.getElementById('calorie-form') as HTMLFormElement;
+  const resultMessage = document.getElementById('result-message') as HTMLDivElement;
+  const floorNote = document.getElementById('result-floor-note') as HTMLParagraphElement;
   const resultBox = document.getElementById('result') as HTMLDivElement;
   const resultValue = document.getElementById('result-value') as HTMLSpanElement;
   const maintenanceValue = document.getElementById('maintenance-value') as HTMLSpanElement;
@@ -565,20 +575,58 @@ import { SOURCES } from '../data/sources';
       heightCm = Number((document.getElementById('height') as HTMLInputElement).value);
     }
  
+    // --- Safety checks: adults only, valid numbers, no weight-loss plan when underweight ---
+    (window as any).__loseCalcState = null;
+    roadmapCta.classList.add('hidden');
+    document.getElementById('roadmap-intake')?.classList.add('hidden');
+    document.getElementById('roadmap-panel')?.classList.add('hidden');
+    resultBox.classList.add('hidden');
+    resultMessage.classList.add('hidden');
+    floorNote.classList.add('hidden');
+
+    const showMessage = (text: string) => {
+      resultMessage.textContent = text;
+      resultMessage.classList.remove('hidden');
+      resultMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    const inputCheck = checkInputs(age, weightKg, heightCm);
+    if (!inputCheck.ok) {
+      showMessage(inputCheck.reason === 'under-18' ? MESSAGES.under18 : MESSAGES.invalid);
+      return;
+    }
+
+    const currentBmi = bmi(weightKg, heightCm);
+    if (currentBmi < MIN_HEALTHY_BMI) {
+      showMessage(MESSAGES.underweight(currentBmi));
+      return;
+    }
+
     let bmr;
     if (gender === 'male') {
       bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
     } else {
       bmr = 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
     }
- 
+
     const maintenance = Math.round(bmr * activity);
-    const targetCalories = maintenance - deficit;
- 
+
+    // Never show a target below the calorie floor (1,200 women / 1,500 men)
+    const plan = planLoss(maintenance, deficit, gender);
+    if (plan.kind === 'no-deficit') {
+      showMessage(MESSAGES.noDeficit(maintenance, plan.floor, gender));
+      return;
+    }
+    const targetCalories = plan.target;
+    if (plan.kind === 'floored') {
+      floorNote.textContent = MESSAGES.floored(plan.requestedTarget, plan.floor, gender, formatRate(plan.rateKgPerWeek));
+      floorNote.classList.remove('hidden');
+    }
+
     resultValue.textContent = targetCalories.toString();
     maintenanceValue.textContent = maintenance.toString();
     resultBox.classList.remove('hidden');
- 
+
     // Auto-scroll so the result is centered in view (mobile + desktop)
     resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
@@ -591,23 +639,24 @@ import { SOURCES } from '../data/sources';
       gaugeCircle.style.strokeDashoffset = gaugeOffset.toString();
     }, 50);
  
-    // Store this calculation so the Roadmap script (below) can reuse it
-    const rateKgPerWeek = deficit / 1000; // 250/500/750/1000 -> 0.25/0.5/0.75/1
- 
+    // Store this calculation so the Roadmap script (below) can reuse it.
+    // The pace is the real one after the floor, not the speed originally chosen.
+    const rateKgPerWeek = plan.rateKgPerWeek;
+
     (window as any).__loseCalcState = {
       gender, age, activity, weightKg, heightCm,
       maintenance, targetCalories, rateKgPerWeek, currentUnitSystem,
+      floored: plan.kind === 'floored',
     };
- 
+
     roadmapCta.classList.remove('hidden');
-    document.getElementById('roadmap-intake')?.classList.add('hidden');
-    document.getElementById('roadmap-panel')?.classList.add('hidden');
   });
 </script>
  
 <!-- SCRIPT 3: ROADMAP LOGIC (intake, milestone + meal-plan generation, localStorage) -->
 <script>
   import mealsData from '../data/meals.json';
+  import { bmi, minHealthyWeightKg, calorieFloor, sexWord, formatRate, rateFromDeficit, fmt, KCAL_PER_KG, MIN_HEALTHY_BMI, MESSAGES } from '../lib/safety';
  
   type MealItem = { name: string; calories: number; protein: number; region: 'asian' | 'western' | 'both' };
  
@@ -751,12 +800,15 @@ import { SOURCES } from '../data/sources';
     }
     roadmapTargetWeightError.classList.add('hidden');
 
-    // Safety check: block medically implausible targets (e.g. a BMI too low to be survivable)
-    // instead of generating an "aggressive plan" — matches the spec's own Safety requirement.
-    const heightM = state.heightCm / 100;
-    const targetBmi = targetWeightKg / (heightM * heightM);
+    // Safety check: never plan weight loss to a goal below a BMI of 18.5 (underweight).
+    const targetBmi = bmi(targetWeightKg, state.heightCm);
 
-    if (targetBmi < 16) {
+    if (targetBmi < MIN_HEALTHY_BMI) {
+      const minKg = minHealthyWeightKg(state.heightCm);
+      const minText = state.currentUnitSystem === 'imperial'
+        ? `${Math.ceil(minKg * 2.20462)} lb`
+        : `${Math.ceil(minKg * 10) / 10} kg`;
+      roadmapTargetWeightDanger.textContent = MESSAGES.goalUnderweight(targetBmi, minText);
       roadmapTargetWeightDanger.classList.remove('hidden');
       return;
     }
@@ -772,8 +824,11 @@ import { SOURCES } from '../data/sources';
     const dailyProtein = Math.round(state.weightKg * 1.8); // ~1.8g/kg for a deficit phase
 
     // --- Timeframe: user-entered weeks (optional) overrides the deficit-based pace ---
-    const CALORIES_PER_KG = 7700;
+    // The daily deficit is capped at 1,000 kcal AND at whatever keeps intake at or
+    // above the calorie floor (1,200 women / 1,500 men).
     const MAX_SAFE_DAILY_ADJUSTMENT = 1000;
+    const floor = calorieFloor(state.gender);
+    const maxDeficit = Math.min(MAX_SAFE_DAILY_ADJUSTMENT, state.maintenance - floor);
     const enteredWeeks = Number(roadmapTimeframe.value);
 
     let weeks: number;
@@ -782,25 +837,27 @@ import { SOURCES } from '../data/sources';
 
     if (enteredWeeks > 0) {
       weeks = enteredWeeks;
-      const totalCaloriesNeeded = totalToLose * CALORIES_PER_KG;
+      const totalCaloriesNeeded = totalToLose * KCAL_PER_KG;
       const requestedDailyDeficit = Math.round(totalCaloriesNeeded / (weeks * 7));
-      const dailyDeficit = Math.min(requestedDailyDeficit, MAX_SAFE_DAILY_ADJUSTMENT);
+      const dailyDeficit = Math.min(requestedDailyDeficit, maxDeficit);
       dailyCalories = state.maintenance - dailyDeficit;
 
-      if (requestedDailyDeficit > MAX_SAFE_DAILY_ADJUSTMENT) {
-        const realisticWeeks = Math.ceil(totalCaloriesNeeded / (MAX_SAFE_DAILY_ADJUSTMENT * 7));
-        warningMessage = `Your timeframe was too short for a safe pace, so we've stretched it to a realistic, safe schedule.`;
-        weeks = realisticWeeks; // show the real, safe timeframe — not the unrealistic input
-      }
-
-      const minSafe = state.gender === 'male' ? 1500 : 1200;
-      if (dailyCalories < minSafe) {
-        warningMessage += ` This is also below the generally recommended minimum of ${minSafe} calories/day.`;
+      if (requestedDailyDeficit > maxDeficit) {
+        weeks = Math.ceil(totalCaloriesNeeded / (maxDeficit * 7)); // the real, safe timeframe
+        warningMessage = maxDeficit < MAX_SAFE_DAILY_ADJUSTMENT
+          ? `Reaching your goal in ${enteredWeeks} weeks would mean eating less than the ${fmt(floor)}-calorie minimum that weight-loss guidelines use for ${sexWord(state.gender)}. We've kept you at ${fmt(floor)} calories and stretched the plan to a realistic ${weeks} weeks (${formatRate(rateFromDeficit(maxDeficit))} a week).`
+          : `Your timeframe was too short for a safe pace, so we've stretched it to a realistic ${weeks} weeks.`;
       }
     } else {
       weeks = Math.max(1, Math.round(totalToLose / state.rateKgPerWeek));
       dailyCalories = state.targetCalories;
+      if (state.floored) {
+        warningMessage = `Your chosen speed would go below the ${fmt(floor)}-calorie minimum for ${sexWord(state.gender)}, so this plan uses ${fmt(floor)} calories a day and a slower pace of ${formatRate(state.rateKgPerWeek)} a week.`;
+      }
     }
+
+    // Final guard: a weight-loss plan never goes below the floor.
+    dailyCalories = Math.max(dailyCalories, floor);
 
     if (warningMessage) {
       roadmapTimeframeWarning.textContent = warningMessage.trim();
@@ -814,7 +871,7 @@ import { SOURCES } from '../data/sources';
  
     const roadmapData = {
       goal: 'lose',
-      profile: { gender: state.gender, age: state.age, activity: state.activity, currentWeight },
+      profile: { gender: state.gender, age: state.age, activity: state.activity, currentWeight, heightCm: Math.round(state.heightCm) },
       target: { targetWeight, totalToLose, weeks, dailyCalories, dailyProtein, diet, meals },
       milestones,
       mealPlan,

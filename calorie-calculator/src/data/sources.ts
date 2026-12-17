@@ -18,9 +18,19 @@ export const SOURCES = {
     url: 'https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label',
   },
   dga: {
-    title: 'Dietary Guidelines for Americans, 2020–2025 (Appendix 1: Nutritional Goals; Appendix 2: Estimated Calorie Needs)',
-    publisher: 'U.S. Department of Agriculture and U.S. Department of Health and Human Services',
+    title: 'Dietary Guidelines for Americans, 2020–2025 (previous edition), Appendix 1: Nutritional Goals and Appendix 2: Estimated Calorie Needs',
+    publisher: 'U.S. Department of Agriculture and U.S. Department of Health and Human Services. The current 2025–2030 edition has no calorie table, so this is still the source for these figures',
     url: 'https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf',
+  },
+  dga2025: {
+    title: 'Dietary Guidelines for Americans, 2025–2030 (current edition)',
+    publisher: 'U.S. Department of Agriculture and U.S. Department of Health and Human Services',
+    url: 'https://www.realfood.gov/documents/DGA.pdf',
+  },
+  dga2025Report: {
+    title: 'Scientific Report for the Dietary Guidelines for Americans, 2025–2030',
+    publisher: 'U.S. Department of Agriculture and U.S. Department of Health and Human Services',
+    url: 'https://www.realfood.gov/documents/Scientific%20Report_508.pdf',
   },
   obesityGuideline: {
     title: '2013 AHA/ACC/TOS Guideline for the Management of Overweight and Obesity in Adults',
@@ -66,5 +76,70 @@ export const SOURCES = {
     title: 'Food energy: methods of analysis and conversion factors, Chapter 3',
     publisher: 'Food and Agriculture Organization of the United Nations (FAO), 2003',
     url: 'https://www.fao.org/4/y5022e/y5022e04.htm',
+  },
+  faoEnergyRequirements: {
+    title: 'Human energy requirements, Chapter 5: Energy requirements of adults',
+    publisher: 'FAO/WHO/UNU Expert Consultation, Food and Agriculture Organization of the United Nations, 2004',
+    url: 'https://www.fao.org/4/y5686e/y5686e07.htm',
+  },
+  mifflin: {
+    title: 'A new predictive equation for resting energy expenditure in healthy individuals',
+    publisher: 'Mifflin MD, St Jeor ST et al., American Journal of Clinical Nutrition, 1990 (peer-reviewed)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/',
+  },
+  bmrVariation: {
+    title: 'Factors influencing variation in basal metabolic rate include fat-free mass, fat mass, age, and circulating thyroxine but not sex',
+    publisher: 'Johnstone AM et al., American Journal of Clinical Nutrition, 2005 (peer-reviewed)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/16280423/',
+  },
+  tissueMetabolism: {
+    title: 'Specific metabolic rates of major organs and tissues across adulthood',
+    publisher: 'Wang Z et al., American Journal of Clinical Nutrition, 2010 (peer-reviewed)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2980962/',
+  },
+  proteinDeficitMeta: {
+    title: 'Effects of variation in protein and carbohydrate intake on body mass and composition during energy restriction: a meta-regression',
+    publisher: 'Krieger JW et al., American Journal of Clinical Nutrition, 2006 (peer-reviewed)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/16469983/',
+  },
+  proteinDeficitTrial: {
+    title: 'Higher compared with lower dietary protein during an energy deficit combined with intense exercise promotes greater lean mass gain and fat mass loss',
+    publisher: 'Longland TM et al., American Journal of Clinical Nutrition, 2016 (peer-reviewed randomized trial)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/26817506/',
+  },
+  dietfits: {
+    title: 'Effect of Low-Fat vs Low-Carbohydrate Diet on 12-Month Weight Loss (DIETFITS randomized clinical trial)',
+    publisher: 'Gardner CD et al., JAMA, 2018 (peer-reviewed)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/29466592/',
+  },
+  dietBreaks: {
+    title: 'Intermittent energy restriction improves weight loss efficiency in obese men: the MATADOR study',
+    publisher: 'Byrne NM et al., International Journal of Obesity, 2018 (peer-reviewed randomized trial)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5803575/',
+  },
+  mealFrequency: {
+    title: 'Meal frequency and energy balance',
+    publisher: 'Bellisle F, McDevitt R, Prentice AM, British Journal of Nutrition, 1997 (peer-reviewed review)',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/9155494/',
+  },
+  bulkingReview: {
+    title: 'Nutrition Recommendations for Bodybuilders in the Off-Season: A Narrative Review',
+    publisher: 'Iraki J et al., Sports, 2019 (peer-reviewed)',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710/',
+  },
+  medlineFats: {
+    title: 'Dietary fats explained',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/ency/patientinstructions/000104.htm',
+  },
+  medlineCarbs: {
+    title: 'Carbohydrates',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/ency/article/002469.htm',
+  },
+  medlineProtein: {
+    title: 'Protein in diet',
+    publisher: 'MedlinePlus, U.S. National Library of Medicine (NIH)',
+    url: 'https://medlineplus.gov/ency/article/002467.htm',
   },
 } as const;

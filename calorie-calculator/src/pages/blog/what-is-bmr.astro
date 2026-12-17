@@ -41,7 +41,7 @@ import { SOURCES } from '../../data/sources';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">Why BMR Makes Up Most of Your Calorie Burn</h2>
         <p>
-          BMR typically accounts for 60–75% of your total daily calorie burn, making it by far the biggest piece of the puzzle — bigger than exercise or digestion combined. That's why an accurate BMR estimate matters so much: get it wrong, and every calorie recommendation built on top of it will be off too.
+          In adults, BMR accounts for about 45–70% of total daily calorie burn, which usually makes it the biggest single piece of the puzzle. That's why an accurate BMR estimate matters so much: get it wrong, and every calorie recommendation built on top of it will be off too.
         </p>
       </section>
 
@@ -59,13 +59,13 @@ import { SOURCES } from '../../data/sources';
       <section>
         <h2 class="font-heading text-2xl font-bold text-charcoal mb-2">What Affects Your BMR</h2>
         <p>
-          BMR varies significantly from person to person based on lean muscle mass, height, age, and genetics — two people of the same age and weight can have BMRs that differ by 300 or more calories. Muscle tissue burns more calories at rest than fat tissue does, which is part of why BMR tends to decline with age as muscle mass naturally decreases.
+          BMR varies significantly from person to person based on lean muscle mass, height, age, and genetics — in one study, fat-free (lean) mass explained most of the differences between people, and about a quarter of the variation wasn't explained by body composition or age at all. Muscle burns more calories at rest than fat does (roughly 13 versus 4.5 calories per kilogram a day).
         </p>
         <p class="mt-3">
-          Sex is another major factor: men typically have a higher BMR than women at the same weight, largely because men tend to carry more lean muscle mass on average. Body size plays a role too — taller, heavier individuals generally have higher BMRs simply because there's more tissue for the body to maintain, which is why the Mifflin-St Jeor equation factors in both height and weight directly.
+          Men typically have a higher BMR than women at the same weight. In the same study, sex made no significant difference once lean mass was accounted for, so the gap comes mainly from men carrying more lean mass on average. Body size plays a role too — taller, heavier individuals generally have higher BMRs simply because there's more tissue for the body to maintain, which is why the Mifflin-St Jeor equation factors in both height and weight directly.
         </p>
         <p class="mt-3">
-          Genetics also account for some of the person-to-person variation that formulas can't fully capture — thyroid function, hormone levels, and inherited traits all influence resting energy expenditure to some degree. This is part of why BMR calculators give a solid estimate rather than an exact figure, and why tracking your real-world results over a few weeks is the best way to fine-tune your number.
+          Some of the variation is something formulas can't capture: in that study, thyroid hormone (thyroxine) explained part of the leftover difference in men. This is part of why BMR calculators give a solid estimate rather than an exact figure, and why tracking your real-world results over a few weeks is the best way to fine-tune your number.
         </p>
       </section>
 
@@ -115,11 +115,11 @@ import { SOURCES } from '../../data/sources';
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: Certain foods or supplements can significantly boost your BMR</h3>
-            <p class="mt-1">Foods like chili peppers, green tea, or caffeine have a measurable but tiny effect on metabolism — nowhere near enough to meaningfully change your calorie needs. BMR is driven mainly by body size and muscle mass, not diet tricks.</p>
+            <p class="mt-1">BMR is driven mainly by your body size and lean mass, not by particular foods or supplements.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: Eating more frequently (small meals) speeds up your metabolism</h3>
-            <p class="mt-1">Meal frequency has little to no effect on BMR or total daily calorie burn. What matters for weight and metabolism is total calorie intake over the day, not how many meals it's split across.</p>
+            <p class="mt-1">A review of the research found that eating more or fewer meals doesn't change total daily calorie burn. What matters for weight is how much you eat over the day, not how many meals it's split across.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Myth: BMR is fixed and never changes</h3>
@@ -151,7 +151,7 @@ import { SOURCES } from '../../data/sources';
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Can I increase my BMR?</h3>
-            <p class="mt-1">Yes, primarily by building muscle mass through resistance training — muscle tissue burns more calories at rest than fat tissue, so more muscle means a higher BMR over time.</p>
+            <p class="mt-1">Yes, a little, mainly by building muscle through resistance training. Each kilogram of muscle burns roughly 13 calories a day at rest, compared with about 4.5 for fat, so the effect is real but modest.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Why does BMR decrease with age?</h3>
@@ -163,7 +163,7 @@ import { SOURCES } from '../../data/sources';
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Does BMR differ a lot between individuals of the same weight?</h3>
-            <p class="mt-1">Yes — body composition matters more than total weight. Two people at the same weight but different muscle-to-fat ratios can have noticeably different BMRs, since muscle is more metabolically active than fat.</p>
+            <p class="mt-1">Yes. Lean mass is the biggest factor, so two people at the same weight but with different amounts of muscle can have different BMRs, and some variation isn't explained by body composition at all.</p>
           </div>
           <div>
             <h3 class="font-heading text-lg font-semibold text-charcoal">Should I eat below my BMR to lose weight faster?</h3>
@@ -175,10 +175,15 @@ import { SOURCES } from '../../data/sources';
       <MedicalNote />
 
       <Sources items={[
+        { ...SOURCES.faoEnergyRequirements, supports: "BMR is about 45–70% of total energy expenditure in adults" },
+        { ...SOURCES.mifflin, supports: "the Mifflin-St Jeor equations for men and women" },
         { ...SOURCES.rmrEquations, supports: "Mifflin-St Jeor was the most likely of the common equations to estimate resting metabolic rate within 10%; older adults and ethnic minorities were underrepresented" },
+        { ...SOURCES.bmrVariation, supports: "lean mass explains most BMR variation; sex is not significant after lean mass; about 26% is unexplained; thyroxine explains part of it in men" },
+        { ...SOURCES.tissueMetabolism, supports: "skeletal muscle uses about 13 kcal/kg/day at rest, adipose tissue about 4.5" },
         { ...SOURCES.metabolicAdaptation, supports: "adaptive thermogenesis persisted six years after very large weight loss" },
         { ...SOURCES.lifeCourse, supports: "size-adjusted energy expenditure is stable from about 20 to 60 and declines after 60" },
         { ...SOURCES.thermicEffect, supports: "digesting food uses about 5–15% of daily energy expenditure" },
+        { ...SOURCES.mealFrequency, supports: "meal frequency does not change 24-hour energy expenditure" },
         { ...SOURCES.obesityGuideline, supports: "weight-loss diets of 1,200–1,500 calories a day for women and 1,500–1,800 for men" },
       ]} />
 

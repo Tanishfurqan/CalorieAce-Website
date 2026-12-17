@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MedicalNote from '../components/MedicalNote.astro';
+import AudienceNote from '../components/AudienceNote.astro';
 import Sources from '../components/Sources.astro';
 import { SOURCES } from '../data/sources';
 ---
@@ -87,16 +88,21 @@ import { SOURCES } from '../data/sources';
           <label for="surplus" class="block text-sm font-medium text-charcoal/80">Weight Gain Speed</label>
           <select id="surplus" class="mt-1.5 block w-full rounded-lg border-gray-200 bg-cream focus:border-forest focus:ring-forest">
             <option value="250">Gradual (0.25 kg/week)</option>
-            <option value="500" selected>Moderate (0.5 kg/week) - Recommended</option>
+            <option value="500" selected>Moderate (0.5 kg/week)</option>
             <option value="750">Fast (0.75 kg/week)</option>
           </select>
         </div>
  
+        <AudienceNote />
+
         <button type="submit" class="touch-manipulation w-full bg-forest text-cream font-body font-semibold py-3 rounded-lg hover:bg-forest-dark transition-colors">
           Calculate My Weight Gain Calories
         </button>
       </form>
- 
+
+      <!-- Safety message (under 18, invalid input) -->
+      <div id="result-message" role="status" class="mt-8 hidden scroll-mt-24 p-4 rounded-xl bg-forest-light font-body text-sm text-charcoal"></div>
+
       <!-- ============ SECTION 3: CALCULATOR RESULT ============ -->
       <div id="result" class="mt-8 hidden scroll-mt-24">
         <div class="flex flex-col items-center">
@@ -269,7 +275,7 @@ import { SOURCES } from '../data/sources';
         How this calculator works
       </h2>
       <p class="mt-2 font-body text-gray-soft">
-        We first calculate your maintenance calories (TDEE) using the Mifflin-St Jeor formula, then add your chosen daily surplus. A surplus of 300 to 500 calories per day supports steady, healthy weight gain without excessive fat gain.
+        We first calculate your maintenance calories (TDEE) using the Mifflin-St Jeor formula, then add your chosen daily surplus. A review of nutrition for people building muscle suggests about 10–20% above maintenance (roughly 250–500 calories a day for many people), gaining about 0.25–0.5% of your body weight a week.
       </p>
     </section>
  
@@ -295,7 +301,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              A surplus of 300 to 500 calories above your maintenance level per day supports steady, healthy weight gain.
+              A review of nutrition for people building muscle suggests about 10–20% above maintenance, which is roughly 250–500 calories a day for many people, aiming to gain about 0.25–0.5% of your body weight a week.
             </p>
           </div>
         </div>
@@ -307,7 +313,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              Since 1 kg of body weight is roughly 7,700 calories, a 500-calorie daily surplus takes about 15 to 16 days to gain 1 kg.
+              Since 1 kg of body weight is roughly 7,700 calories, a 500-calorie daily surplus takes about 15 to 16 days to gain 1 kg in theory. Real results vary with your training and how much of the gain is muscle.
             </p>
           </div>
         </div>
@@ -319,7 +325,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              Yes, pairing a calorie surplus with resistance training helps ensure the weight gained is more muscle and less fat.
+              Yes. Resistance training gives your body a reason to build muscle, so more of the weight you gain is muscle rather than fat.
             </p>
           </div>
         </div>
@@ -343,7 +349,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              The most common reason is underestimating intake — many people eat more or less than they think without tracking. If the scale isn't moving after 2–3 weeks, it usually means your actual surplus is smaller than calculated, so increase your target calories by 100–200 and reassess.
+              One common reason is that it's easy to misjudge how much you eat without tracking. If the scale isn't moving after 2–3 weeks, it usually means your actual surplus is smaller than calculated, so increase your target calories by 100–200 and reassess.
             </p>
           </div>
         </div>
@@ -355,7 +361,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-gray-soft">
-              Not entirely — some fat gain is a normal part of a calorie surplus. But keeping the surplus modest (around 300–500 calories) and pairing it with resistance training shifts the ratio strongly toward muscle rather than fat, compared to a large, untrained surplus.
+              Not entirely — some fat gain is a normal part of a calorie surplus. Keeping the surplus modest (about 10–20% above maintenance) and pairing it with resistance training helps limit fat gain, as a review for people building muscle recommends.
             </p>
           </div>
         </div>
@@ -377,6 +383,8 @@ import { SOURCES } from '../data/sources';
       <MedicalNote />
 
       <Sources items={[
+        { ...SOURCES.bulkingReview, supports: "a surplus of about 10–20% and gain of about 0.25–0.5% of body weight a week to limit unnecessary fat" },
+        { ...SOURCES.rule3500, supports: "the 7,700 kcal/kg rule is a rough estimate that becomes less accurate over time" },
         { ...SOURCES.cdcBmi, supports: "a healthy adult BMI is 18.5 to less than 25, and BMI is a screening measure" },
       ]} />
   </main>
@@ -409,7 +417,7 @@ import { SOURCES } from '../data/sources';
       "name": "How many extra calories do I need to gain weight?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A surplus of 300 to 500 calories above maintenance per day supports steady, healthy weight gain."
+        "text": "A review suggests about 10–20% above maintenance (roughly 250–500 calories a day for many people), gaining about 0.25–0.5% of body weight a week."
       }
     },
     {
@@ -417,7 +425,7 @@ import { SOURCES } from '../data/sources';
       "name": "How long does it take to gain 1 kg?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Since 1 kg of body weight is roughly 7,700 calories, a 500-calorie daily surplus takes about 15 to 16 days to gain 1 kg."
+        "text": "Since 1 kg of body weight is roughly 7,700 calories, a 500-calorie daily surplus takes about 15 to 16 days to gain 1 kg in theory. Real results vary with your training and how much of the gain is muscle."
       }
     },
     {
@@ -425,7 +433,7 @@ import { SOURCES } from '../data/sources';
       "name": "Should I combine this with strength training?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, pairing a calorie surplus with resistance training helps ensure the weight gained is more muscle and less fat."
+        "text": "Yes. Resistance training gives your body a reason to build muscle, so more of the weight you gain is muscle rather than fat."
       }
     },
     {
@@ -441,7 +449,7 @@ import { SOURCES } from '../data/sources';
       "name": "Why am I not gaining weight even in a calorie surplus?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The most common reason is underestimating intake; if the scale is not moving after 2 to 3 weeks, increase your target calories by 100 to 200."
+        "text": "One common reason is misjudging intake; if the scale is not moving after 2 to 3 weeks, increase your target calories by 100 to 200."
       }
     },
     {
@@ -449,7 +457,7 @@ import { SOURCES } from '../data/sources';
       "name": "Is it possible to gain weight without gaining fat?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not entirely, but a modest surplus paired with resistance training shifts the ratio strongly toward muscle rather than fat."
+        "text": "Not entirely, but a modest surplus (about 10–20% above maintenance) paired with resistance training helps limit fat gain."
       }
     },
     {
@@ -466,9 +474,12 @@ import { SOURCES } from '../data/sources';
  
 <!-- SCRIPT 2: CALCULATOR LOGIC (units, gender, BMR/TDEE, submit + auto-scroll) -->
 <script>
+  import { checkInputs, MESSAGES } from '../lib/safety';
+
   let currentUnitSystem: 'metric' | 'imperial' = 'metric';
- 
+
   const form = document.getElementById('calorie-form') as HTMLFormElement;
+  const resultMessage = document.getElementById('result-message') as HTMLDivElement;
   const resultBox = document.getElementById('result') as HTMLDivElement;
   const resultValue = document.getElementById('result-value') as HTMLSpanElement;
   const maintenanceValue = document.getElementById('maintenance-value') as HTMLSpanElement;
@@ -553,7 +564,23 @@ import { SOURCES } from '../data/sources';
     } else {
       heightCm = Number((document.getElementById('height') as HTMLInputElement).value);
     }
- 
+
+    // --- Safety checks: adults only, valid numbers ---
+    (window as any).__gainCalcState = null;
+    roadmapCta.classList.add('hidden');
+    document.getElementById('roadmap-intake')?.classList.add('hidden');
+    document.getElementById('roadmap-panel')?.classList.add('hidden');
+    resultBox.classList.add('hidden');
+    resultMessage.classList.add('hidden');
+
+    const inputCheck = checkInputs(age, weightKg, heightCm);
+    if (!inputCheck.ok) {
+      resultMessage.textContent = inputCheck.reason === 'under-18' ? MESSAGES.under18 : MESSAGES.invalid;
+      resultMessage.classList.remove('hidden');
+      resultMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
     let bmr;
     if (gender === 'male') {
       bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
@@ -798,7 +825,7 @@ import { SOURCES } from '../data/sources';
  
     const roadmapData = {
       goal: 'gain',
-      profile: { gender: state.gender, age: state.age, activity: state.activity, currentWeight },
+      profile: { gender: state.gender, age: state.age, activity: state.activity, currentWeight, heightCm: Math.round(state.heightCm) },
       target: { targetWeight, totalToGain, weeks, dailyCalories, dailyProtein, diet, meals },
       milestones,
       mealPlan,

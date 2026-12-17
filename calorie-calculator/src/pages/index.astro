@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MedicalNote from '../components/MedicalNote.astro';
+import AudienceNote from '../components/AudienceNote.astro';
 import Sources from '../components/Sources.astro';
 import { SOURCES } from '../data/sources';
 ---
 
 <Layout
-  title="Calorie Calculator - Daily Calorie, TDEE & BMI Calculator | CalorieAce"
+  title="CalorieAce: Free Calorie, TDEE & BMI Calculator"
   description="Free calorie calculator to find your daily calorie needs, TDEE, and BMI for weight loss or weight gain. Supports kg, lbs, cm, and inches — accurate and easy to use."
 >
   <main class="max-w-2xl mx-auto px-4 pt-2 pb-4 md:pt-10 md:pb-10">
@@ -22,7 +23,7 @@ import { SOURCES } from '../data/sources';
       </h1>
 
       <p class="mt-4 font-body text-lg text-gray-soft max-w-xl mx-auto">
-        Enter your details once and get maintenance calories, macros, and separate weight loss and weight gain plans matched to your activity level.
+        CalorieAce turns your age, height, weight and activity level into your daily maintenance calories, a macro split and your BMI, then helps you plan a safe pace if you want to lose or gain weight.
       </p>
     </div>
 
@@ -105,10 +106,15 @@ import { SOURCES } from '../data/sources';
           </select>
         </div>
 
+        <AudienceNote />
+
         <button type="submit" class="w-full bg-forest text-cream font-body font-bold py-3.5 rounded-full hover:bg-forest-dark transition-colors">
           Calculate my calories
         </button>
       </form>
+
+      <!-- Safety message (under 18, invalid input) -->
+      <div id="result-message" role="status" class="mt-8 hidden p-4 rounded-xl bg-forest-light font-body text-sm text-charcoal"></div>
 
             <div id="result-placeholder" class="mt-8 text-center py-6">
         <div class="w-16 h-16 mx-auto rounded-full bg-forest-light flex items-center justify-center">
@@ -179,6 +185,8 @@ import { SOURCES } from '../data/sources';
             <span>Obese</span>
           </div>
         </div>
+
+        <p id="bmi-underweight-note" class="mt-4 hidden p-3 rounded-lg bg-amber-50 font-body text-sm text-charcoal"></p>
       </div>
     </section>
     <!-- END SECTION 2 -->
@@ -207,7 +215,7 @@ import { SOURCES } from '../data/sources';
         How is my calorie need calculated?
       </h2>
       <p class="mt-2 font-body text-charcoal/70">
-        We use the Mifflin-St Jeor formula, one of the most accurate ways to estimate daily calorie needs based on your basal metabolic rate (BMR) and activity level.
+        CalorieAce uses the Mifflin-St Jeor formula to estimate your basal metabolic rate (BMR), then multiplies it by your activity level. A systematic review found it was more likely than other common formulas to estimate resting metabolism within 10% of measured values.
       </p>
     </section>
     <!-- END SECTION 4 -->
@@ -258,7 +266,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              Eating around 300 to 500 calories above your maintenance level per day supports steady, healthy weight gain without excessive fat gain.
+              A review of nutrition for people building muscle suggests eating about 10–20% above maintenance (roughly 250–500 calories a day for many people) and gaining about 0.25–0.5% of your body weight a week, to limit unnecessary fat gain.
             </p>
           </div>
         </div>
@@ -330,7 +338,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              The Recommended Dietary Allowance for adults is 46 g a day for women and 56 g for men. If you do resistance training, research suggests around 1.6 grams of protein per kg of body weight a day, and up to about 2.2 g/kg, to maximise muscle gains.
+              The current Dietary Guidelines (2025–2030) suggest 1.2–1.6 grams of protein per kg of body weight a day. The minimum to prevent deficiency (the RDA) is 0.8 g/kg. If you do resistance training, research suggests around 1.6 g/kg, and up to about 2.2 g/kg, to maximise muscle gains.
             </p>
           </div>
         </div>
@@ -342,7 +350,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              Plateaus are common and usually caused by your maintenance calories dropping as you lose weight, water retention hiding fat loss, or inconsistent tracking. Reassess your calories every few weeks as your weight changes, and look at weekly trends rather than daily fluctuations.
+              Plateaus are common. Your maintenance calories drop as you lose weight, and water changes or inconsistent tracking can also hide progress. Reassess your calories every few weeks as your weight changes, and look at weekly trends rather than daily fluctuations.
             </p>
           </div>
         </div>
@@ -354,7 +362,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              Total daily calories matter far more than timing for most people. That said, spreading protein across 3-4 meals can help with muscle retention and appetite control, which indirectly supports consistency.
+              Total daily calories matter far more than timing for most people. That said, a review for people building muscle suggests spreading protein across 3–6 meals.
             </p>
           </div>
         </div>
@@ -378,7 +386,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              Recalculate every 4-5 kg of weight change, or roughly every 3-4 weeks. As your body weight changes, your BMR and maintenance calories change with it, so your target needs adjusting to keep progressing.
+              A good rule of thumb is to recalculate every 4–5 kg of weight change, or every month or so. As your body weight changes, your BMR and maintenance calories change with it, so your target needs adjusting to keep progressing.
             </p>
           </div>
         </div>
@@ -402,7 +410,7 @@ import { SOURCES } from '../data/sources';
           </button>
           <div class="faq-answer hidden px-4 pb-4">
             <p class="font-body text-charcoal/70">
-              Completely normal. Daily weight can swing 1-2 kg from water, sodium intake, hormones, and digestion. Focus on the weekly average trend in the Track Progress page rather than any single day's number.
+              Completely normal. Daily weight goes up and down with water, salt, hormones and digestion. Focus on the weekly average trend in the Track Progress page rather than any single day's number.
             </p>
           </div>
         </div>
@@ -414,10 +422,17 @@ import { SOURCES } from '../data/sources';
 
       <Sources items={[
         { ...SOURCES.cdcLosingWeight, supports: "losing about 1–2 lb (0.5–1 kg) a week is linked with keeping weight off" },
+        { ...SOURCES.cdcBmi, supports: "healthy adult BMI is 18.5 to under 25" },
         { ...SOURCES.obesityGuideline, supports: "weight-loss diets of 1,200–1,500 calories a day for women and 1,500–1,800 for men" },
+        { ...SOURCES.mifflin, supports: "the Mifflin-St Jeor equations" },
         { ...SOURCES.rmrEquations, supports: "Mifflin-St Jeor was the most likely of the common equations to estimate resting metabolic rate within 10%" },
-        { ...SOURCES.dga, supports: "protein RDA of 46 g a day for adult women and 56 g for adult men" },
-        { ...SOURCES.proteinMeta, supports: "muscle gains from extra protein levelled off at about 1.6 g/kg/day; the authors suggest up to about 2.2 g/kg to maximise gains" },
+        { ...SOURCES.dga, supports: "macro ranges used for the 25/45/30 split (protein 10–35%, carbs 45–65%, fat 20–35%)" },
+        { ...SOURCES.dga2025, supports: "current protein goal of 1.2–1.6 g per kg of body weight a day" },
+        { ...SOURCES.dga2025Report, supports: "protein RDA of 0.8 g per kg of body weight a day" },
+        { ...SOURCES.proteinMeta, supports: "muscle gains from extra protein levelled off at about 1.6 g/kg/day; the authors suggest up to about 2.2 g/kg" },
+        { ...SOURCES.bulkingReview, supports: "a surplus of about 10–20%, gain of 0.25–0.5% of body weight a week, and protein over 3–6 meals" },
+        { ...SOURCES.rule3500, supports: "the 7,700 kcal/kg rule is an approximation and maintenance falls as you lose weight" },
+        { ...SOURCES.metabolicAdaptation, supports: "metabolism adapts during weight loss" },
       ]} />
 
   </main>
@@ -491,7 +506,7 @@ import { SOURCES } from '../data/sources';
       "name": "How many calories should I eat to gain weight?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Eating around 300 to 500 calories above maintenance per day supports steady, healthy weight gain."
+        "text": "A review suggests about 10–20% above maintenance (roughly 250–500 calories a day for many people), gaining about 0.25–0.5% of body weight a week."
       }
     },
     {
@@ -539,7 +554,7 @@ import { SOURCES } from '../data/sources';
       "name": "How much protein should I eat daily?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Recommended Dietary Allowance for adults is 46 g a day for women and 56 g for men. With resistance training, research suggests around 1.6 g per kg of body weight a day, and up to about 2.2 g/kg, to maximise muscle gains."
+        "text": "The current Dietary Guidelines (2025–2030) suggest 1.2–1.6 g of protein per kg of body weight a day; the RDA minimum is 0.8 g/kg. With resistance training, research suggests around 1.6 g/kg, and up to about 2.2 g/kg, to maximise muscle gains."
       }
     },
     {
@@ -555,7 +570,7 @@ import { SOURCES } from '../data/sources';
       "name": "Does meal timing matter for weight loss or gain?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Total daily calories matter far more than timing for most people, though spreading protein across meals can help with muscle retention and appetite control."
+        "text": "Total daily calories matter far more than timing for most people; a review for people building muscle suggests spreading protein across 3–6 meals."
       }
     },
     {
@@ -571,7 +586,7 @@ import { SOURCES } from '../data/sources';
       "name": "How often should I update my calorie calculation?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Recalculate every 4-5 kg of weight change, or roughly every 3-4 weeks, since your BMR and maintenance calories shift as your weight changes."
+        "text": "A good rule of thumb is to recalculate every 4–5 kg of weight change, or every month or so, since your BMR and maintenance calories shift as your weight changes."
       }
     },
     {
@@ -587,7 +602,7 @@ import { SOURCES } from '../data/sources';
       "name": "Is it normal for weight to fluctuate day to day?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, daily weight can swing 1-2 kg from water, sodium, hormones, and digestion. Focus on the weekly average trend rather than any single day."
+        "text": "Yes, daily weight goes up and down with water, salt, hormones and digestion. Focus on the weekly average trend rather than any single day."
       }
     }
   ]
@@ -596,10 +611,14 @@ import { SOURCES } from '../data/sources';
 <!-- END SECTION 6 -->
 
 <script>
+  import { checkInputs, macroGrams, bmi as bmiOf, MESSAGES, MIN_HEALTHY_BMI } from '../lib/safety';
+
   let currentUnitSystem: 'metric' | 'imperial' = 'metric';
   let currentGender: 'male' | 'female' = 'male';
 
   const form = document.getElementById('calorie-form') as HTMLFormElement;
+  const resultMessage = document.getElementById('result-message') as HTMLDivElement;
+  const underweightNote = document.getElementById('bmi-underweight-note') as HTMLParagraphElement;
   const resultBox = document.getElementById('result') as HTMLDivElement;
   const resultValue = document.getElementById('result-value') as HTMLSpanElement;
 
@@ -691,6 +710,20 @@ import { SOURCES } from '../data/sources';
       heightCm = Number((document.getElementById('height') as HTMLInputElement).value);
     }
 
+    // --- Safety checks: adults only (no targets under 18), valid numbers ---
+    resultBox.classList.add('hidden');
+    resultMessage.classList.add('hidden');
+    underweightNote.classList.add('hidden');
+
+    const inputCheck = checkInputs(age, weightKg, heightCm);
+    if (!inputCheck.ok) {
+      resultMessage.textContent = inputCheck.reason === 'under-18' ? MESSAGES.under18 : MESSAGES.invalid;
+      resultMessage.classList.remove('hidden');
+      document.getElementById('result-placeholder')?.classList.add('hidden');
+      setTimeout(() => resultMessage.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+      return;
+    }
+
     let bmr;
     if (gender === 'male') {
       bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
@@ -700,15 +733,18 @@ import { SOURCES } from '../data/sources';
 
     const totalCalories = Math.round(bmr * activity);
 
-    // Macros: 30% protein / 40% carbs / 30% fat
-    const proteinG = Math.round((totalCalories * 0.30) / 4);
-    const carbsG = Math.round((totalCalories * 0.40) / 4);
-    const fatG = Math.round((totalCalories * 0.30) / 9);
+    // Macros: 25% protein / 45% carbs / 30% fat (shared with the guides)
+    const { proteinG, carbsG, fatG } = macroGrams(totalCalories);
 
     // BMI
-    const heightM = heightCm / 100;
-    const bmi = weightKg / (heightM * heightM);
+    const bmi = bmiOf(weightKg, heightCm);
     const bmiCategory = getBmiCategory(bmi);
+
+    // Underweight: no weight-loss plans; say so kindly
+    if (bmi < MIN_HEALTHY_BMI) {
+      underweightNote.textContent = MESSAGES.underweight(bmi);
+      underweightNote.classList.remove('hidden');
+    }
 
         resultValue.textContent = totalCalories.toString();
     resultBox.classList.remove('hidden');

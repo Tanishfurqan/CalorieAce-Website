@@ -54,6 +54,9 @@ import Layout from '../layouts/Layout.astro';
     <section id="progress-panel" class="mt-8 hidden p-8 bg-white rounded-2xl shadow-[0_2px_24px_rgba(26,26,24,0.06)] border border-forest-light">
       <h2 id="pp-goal-title" class="font-heading text-xl font-semibold text-forest"></h2>
 
+      <!-- Safety notice for saved plans that break the current rules (older versions or restored backups) -->
+      <p id="plan-safety-notice" role="status" class="mt-4 hidden p-4 rounded-xl bg-amber-50 font-body text-sm text-charcoal"></p>
+
       <div class="mt-4 grid grid-cols-3 gap-3 font-body text-sm">
         <div class="bg-forest-light rounded-lg p-3 text-center">
           <p class="text-xs text-gray-soft uppercase">Start</p>
@@ -172,7 +175,10 @@ import Layout from '../layouts/Layout.astro';
 
 <!-- SCRIPT: PROGRESS PAGE LOGIC (reads the shared weightGoalPlanner localStorage key) -->
 <script>
+  import { calorieFloor, sexWord, bmi, fmt, MIN_AGE, MIN_HEALTHY_BMI, MESSAGES } from '../lib/safety';
+
   const STORAGE_KEY = 'weightGoalPlanner';
+  const planSafetyNotice = document.getElementById('plan-safety-notice') as HTMLParagraphElement;
 
   const emptyState = document.getElementById('empty-state') as HTMLDivElement;
   const progressPanel = document.getElementById('progress-panel') as HTMLDivElement;
@@ -326,6 +332,36 @@ import Layout from '../layouts/Layout.astro';
     const isGain = data.goal === 'gain';
     ppGoalTitle.textContent = isGain ? 'Your Weight Gain Progress' : 'Your Weight Loss Progress';
 
+    // --- Safety rules for saved plans (same rules as the calculators) ---
+    // Blocked plans show only a kind message; nothing with a target is displayed.
+    const profile = data.profile || {};
+    let blockMessage = '';
+    if (typeof profile.age === 'number' && profile.age < MIN_AGE) {
+      blockMessage = MESSAGES.under18;
+    } else if (!isGain && profile.heightCm && bmi(data.target.targetWeight, profile.heightCm) < MIN_HEALTHY_BMI) {
+      blockMessage = `This saved plan aims for a BMI of ${bmi(data.target.targetWeight, profile.heightCm).toFixed(1)}, below the healthy range of 18.5 to under 25, so we can't show it. If you're thinking about going that low, please talk to a doctor or registered dietitian first. You can clear it below.`;
+    } else if (!isGain && profile.heightCm && bmi(profile.currentWeight, profile.heightCm) < MIN_HEALTHY_BMI) {
+      blockMessage = MESSAGES.underweight(bmi(profile.currentWeight, profile.heightCm));
+    }
+    progressPanel.querySelectorAll(':scope > *').forEach((el) => {
+      const keep = el === ppGoalTitle || el === planSafetyNotice || el === clearProgressBtn;
+      el.classList.toggle('hidden', !!blockMessage && !keep);
+    });
+    if (blockMessage) {
+      planSafetyNotice.textContent = blockMessage;
+      planSafetyNotice.classList.remove('hidden');
+      return;
+    }
+    planSafetyNotice.classList.add('hidden');
+
+    // A saved weight-loss target below the floor (made by an older version) is raised to the floor.
+    const floor = calorieFloor(profile.gender);
+    const belowFloor = !isGain && Number(data.target.dailyCalories) < floor;
+    if (belowFloor) {
+      planSafetyNotice.textContent = `This saved plan was made with an older version of CalorieAce and set a daily target of ${fmt(Number(data.target.dailyCalories))} calories, below the ${fmt(floor)}-calorie minimum that weight-loss guidelines use for ${sexWord(profile.gender)}. We now show ${fmt(floor)} calories instead. Please re-create your roadmap on the weight loss calculator for an updated timeline and meal plan.`;
+      planSafetyNotice.classList.remove('hidden');
+    }
+
     const startWeight = data.profile.currentWeight;
     const targetWeight = data.target.targetWeight;
     const history = data.weightHistory || [];
@@ -363,8 +399,8 @@ import Layout from '../layouts/Layout.astro';
     // Roadmap details (collapsed by default — populated here, revealed via toggle button)
     const totalChangeKg = isGain ? data.target.totalToGain : data.target.totalToLose;
     rdTotal.textContent = `${totalChangeKg} kg`;
-    rdTimeframe.textContent = `~${data.target.weeks} weeks`;
-    rdCalories.textContent = `${data.target.dailyCalories} cal`;
+    rdTimeframe.textContent = belowFloor ? 'Re-create your roadmap' : `~${data.target.weeks} weeks`;
+    rdCalories.textContent = `${belowFloor ? floor : data.target.dailyCalories} cal`;
     rdProtein.textContent = `${data.target.dailyProtein} g`;
 
     rdMilestones.innerHTML = '';
@@ -377,7 +413,10 @@ import Layout from '../layouts/Layout.astro';
     });
 
     rdMealplan.innerHTML = '';
-    data.mealPlan?.forEach((meal: any[], i: number) => {
+    if (belowFloor) {
+      rdMealplan.textContent = 'This meal plan was built for a target below the minimum, so it is hidden. Re-create your roadmap to get a new one.';
+    }
+    (belowFloor ? [] : data.mealPlan)?.forEach((meal: any[], i: number) => {
       const div = document.createElement('div');
       const totalCal = meal.reduce((s: number, m: any) => s + m.calories, 0);
       const totalProtein = meal.reduce((s: number, m: any) => s + m.protein, 0);
