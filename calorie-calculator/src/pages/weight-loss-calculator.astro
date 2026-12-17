@@ -284,7 +284,7 @@ import { SOURCES } from '../data/sources';
         How this calculator works
       </h2>
       <p class="mt-2 font-body text-gray-soft">
-        We first calculate your maintenance calories (TDEE) using the Mifflin-St Jeor formula, then subtract your chosen daily deficit. Clinical guidelines use deficits of 500 or 750 calories a day; 500 a day works out to about 0.5 kg a week. We never set a target below 1,200 calories a day for women or 1,500 for men, and we don't give weight-loss plans when BMI is under 18.5.
+        We first calculate your maintenance calories (TDEE) using the Mifflin-St Jeor formula, then subtract your chosen daily deficit. Clinical guidelines use deficits of 500 or 750 calories a day; 500 a day works out to about 0.5 kg a week. We never set a target below 1,200 calories a day for women or 1,500 for men. If that minimum would leave a loss of less than 0.1 kg a week, or your BMI is under 18.5, we don't give a weight-loss plan.
       </p>
     </section>
  
@@ -616,7 +616,9 @@ import { SOURCES } from '../data/sources';
     // Never show a target below the calorie floor (1,200 women / 1,500 men)
     const plan = planLoss(maintenance, deficit, gender);
     if (plan.kind === 'no-deficit') {
-      showMessage(MESSAGES.noDeficit(maintenance, plan.floor, gender));
+      showMessage(plan.reason === 'too-small'
+        ? MESSAGES.tooSmall(maintenance, plan.floor, gender)
+        : MESSAGES.noDeficit(maintenance, plan.floor, gender));
       return;
     }
     const targetCalories = plan.target;

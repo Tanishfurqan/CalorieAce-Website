@@ -12,6 +12,9 @@ export const CALORIE_FLOOR = { male: 1500, female: 1200 } as const;
 /** BMI below this is underweight (CDC); no weight-loss plans below it. */
 export const MIN_HEALTHY_BMI = 18.5;
 
+/** If the minimum leaves less than this much loss a week, we give no deficit. */
+export const MIN_RATE_KG_PER_WEEK = 0.1;
+
 /** Rough energy content of 1 kg of body weight, used for pace estimates. */
 export const KCAL_PER_KG = 7700;
 
@@ -71,17 +74,22 @@ export type LossPlan =
       requestedTarget: number;
       floor: number;
     }
-  | { kind: 'no-deficit'; target: number; floor: number };
+  | { kind: 'no-deficit'; target: number; floor: number; reason: 'at-floor' | 'too-small'; maxRateKgPerWeek?: number };
 
 /** Apply the calorie floor to a requested daily deficit. */
 export function planLoss(maintenance: number, requestedDeficit: number, sex: string): LossPlan {
   const floor = calorieFloor(sex);
-  if (maintenance <= floor) return { kind: 'no-deficit', target: maintenance, floor };
+  if (maintenance <= floor) return { kind: 'no-deficit', target: maintenance, floor, reason: 'at-floor' };
   const requestedTarget = maintenance - requestedDeficit;
   if (requestedTarget >= floor) {
     return { kind: 'ok', target: requestedTarget, deficit: requestedDeficit, rateKgPerWeek: rateFromDeficit(requestedDeficit) };
   }
   const deficit = maintenance - floor;
+  const maxRate = rateFromDeficit(deficit);
+  // A pace this slow isn't a useful plan: treat it like maintenance at the minimum.
+  if (maxRate < MIN_RATE_KG_PER_WEEK) {
+    return { kind: 'no-deficit', target: maintenance, floor, reason: 'too-small', maxRateKgPerWeek: maxRate };
+  }
   return { kind: 'floored', target: floor, deficit, rateKgPerWeek: rateFromDeficit(deficit), requestedTarget, floor };
 }
 
@@ -111,6 +119,8 @@ export const MESSAGES = {
     `That goal would put your BMI at ${goalBmi.toFixed(1)}, below the healthy range of 18.5 to under 25, so we can't build a plan for it. The lowest goal we can plan for at your height is about ${minWeightText}. If you're thinking about going lower, please talk to a doctor or registered dietitian first.`,
   noDeficit: (maintenance: number, floor: number, sex: string) =>
     `Your estimated maintenance level is ${fmt(maintenance)} calories a day, which is at or below the ${fmt(floor)}-calorie minimum that weight-loss guidelines use for ${sexWord(sex)}. So we're not suggesting a deficit. A doctor or registered dietitian can help you plan safely.`,
+  tooSmall: (maintenance: number, floor: number, sex: string) =>
+    `Your estimated maintenance level is ${fmt(maintenance)} calories a day, only just above the ${fmt(floor)}-calorie minimum that weight-loss guidelines use for ${sexWord(sex)}. Eating at that minimum would mean losing less than 0.1 kg (0.2 lb) a week, so we're not suggesting a deficit. A doctor or registered dietitian can help you plan safely.`,
   floored: (requestedTarget: number, floor: number, sex: string, rateText: string) =>
     `Your chosen speed would mean eating ${fmt(requestedTarget)} calories a day, below the ${fmt(floor)}-calorie minimum that weight-loss guidelines use for ${sexWord(sex)}. We've set your target to ${fmt(floor)} calories instead. At that level you'd lose ${rateText} a week: slower, but more realistic and safer.`,
 } as const;
