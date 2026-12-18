@@ -230,7 +230,7 @@ const MIN_SCALE = 0.5, MAX_SCALE = 2.5;
 /** Most a single meal should hold of a food, in the food's own unit (pieces, cups, tsp, tbsp or grams). */
 export const MAX_AMOUNT: Record<string, number> = {
   banana: 2, apple: 2, orange: 2, egg: 4, tortilla: 6, roti: 4, wwbread: 4, pita: 2, dosa: 3, idli: 6, dates: 4, ricecake: 4,
-  oil: 3, olive: 3, ghee: 2, pb: 2, tahini: 2, honey: 2, soysauce: 3, hummus: 4, coconutmilk: 4, olives: 10, salsa: 4, raisins: 2, miso: 2,
+  oil: 3, olive: 3, ghee: 2, pb: 2, tahini: 2, honey: 2, soysauce: 3, hummus: 4, coconutmilk: 4, olives: 10, salsa: 4, raisins: 2, miso: 2, limejuice: 3, lemonjuice: 3,
   almonds: 40, walnuts: 40, cashews: 40, peanuts: 40, pumpkinseed: 30, sunseed: 30, chia: 20,
   feta: 60, mozzarella: 60, cheddar: 60, quesofresco: 60, paneer: 200,
   chicken: 250, chickthigh: 250, beef: 225, pork: 250, lamb: 200, turkey: 225, salmon: 225, tuna: 200, whitefish: 250, shrimp: 250, tofu: 250, tempeh: 200,
